@@ -1,8 +1,0 @@
-local-server.js
-start.bat
-node_modules/
-work/
-*.local.yaml
-*.local.json
-.env
-.env.*

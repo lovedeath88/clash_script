@@ -6,7 +6,7 @@
 
 在 Clash Verge Rev 当前订阅的扩展脚本中粘贴 `clash_script_x.js` 的内容并保存。脚本入口是 `main(config)`，直接执行 `node clash_script_x.js` 不会转换订阅。
 
-如果需要排除名称含「倍」「流量」「x」的地区节点，使用自动生成的 `clash_script_x0.js`。这个过滤按名称判断，可能同时排除名字恰好含 x 的普通节点。
+如果需要排除名称含「倍」「流量」「x」的地区节点，使用 `clash_script_x0.js`。这个过滤按名称判断，可能同时排除名字恰好含 x 的普通节点。
 
 TUN 是否启用由客户端开关控制。脚本只配置严格路由及 UDP/TCP 53 端口的 DNS 接管，不强行打开 TUN。
 
@@ -30,7 +30,7 @@ TUN 是否启用由客户端开关控制。脚本只配置严格路由及 UDP/TC
 
 DNS 默认使用通过「开启代理」连接的国际 DoH，国内域名和节点域名使用国内 DoH。GPT、Google 的登录/API/资源域名各自使用通过同名组连接的 DoH，避免两个服务交叉使用出口；已知 STUN 的精确域名例外继续跟随「开启代理」。
 
-GPT 与 Google 的域名和进程规则分别集中在主脚本的 `gptRules`、`googleRules` 中。运行时以 inline classical 规则集加载，不依赖首次下载；同时生成 `Rules/Baa_GPT.yaml`、`Rules/Baa_Google.yaml` 供其他配置复用。通用 `Baa_Agent` 保留作其余 AI 服务的后续匹配，不覆盖前面的专用组。
+GPT 与 Google 的域名和进程规则分别集中在脚本的 `gptRules`、`googleRules` 中。运行时以 inline classical 规则集加载，不依赖首次下载；`Rules/Baa_GPT.yaml`、`Rules/Baa_Google.yaml` 提供对应规则供其他配置复用。通用 `Baa_Agent` 保留作其余 AI 服务的后续匹配，不覆盖前面的专用组。
 
 `every1dns.net` 探针在 Cloudflare 解析链路下可能报告 `127.0.0.1` 或 `::1`。该域名单独使用经「开启代理」连接的 Google DoH，并排除 Fake-IP，让探针域名在本机按指定解析器完成真实解析，避免代理节点再次解析；这不是额外代理组，也不改变国内 DNS 策略。
 
@@ -40,27 +40,12 @@ GPT 与 Google 的域名和进程规则分别集中在主脚本的 `gptRules`、
 
 | 路径 | 用途 |
 | --- | --- |
-| `clash_script_x.js` | 唯一手工维护的分流脚本 |
-| `clash_script_x0.js` | 生成的倍率过滤版，不手改 |
-| `dns.yaml` | 从主脚本生成的 DNS 配置参考 |
+| `clash_script_x.js` | 标准扩展脚本 |
+| `clash_script_x0.js` | 排除倍率标记节点的扩展脚本 |
 | `Rules/` | 自定义 Baa 规则集，保留原下载地址 |
 | `icon/` | 图标，保留原下载地址 |
-| `scripts/` | 扩展脚本生成、编码检查和分流回归测试 |
-| `.github/workflows/` | 自动校验扩展脚本、同步 AI 规则集 |
-| `package.json`、`package-lock.json` | 生成与校验工具的命令和依赖 |
 
-项目仅维护 Clash Verge 扩展脚本及其规则、图标和校验工具。订阅链接、节点密码、本机运行配置和客户端备份不应提交到 Git。
-
-## 修改与校验
-
-```sh
-npm install
-# 只修改 clash_script_x.js，然后生成其他入口
-npm run build
-npm run check:generated
-npm run check:encoding
-npm test
-```
+项目仅保留 Clash Verge 扩展脚本、关联规则、图标和使用说明。订阅链接、节点密码、本机运行配置和客户端备份不应提交到 Git。
 
 ## 规则来源
 
