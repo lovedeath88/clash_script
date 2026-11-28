@@ -15,7 +15,7 @@ for (const file of ['clash_script_x.js', 'clash_script_x0.js']) {
   ] })));
   const index = (rule) => { const i = config.rules.indexOf(rule); assert.ok(i >= 0, rule); return i; };
   test(`${file}: all unified foreign services follow the selected proxy`, () => {
-    for (const domain of ['google.com', 'googleapis.com', 'google', 'browserleaks.com', 'ipcheck.ing']) {
+    for (const domain of ['google.com', 'googleapis.com', 'google', 'browserleaks.com', 'ipcheck.ing', 'every1dns.net']) {
       assert.ok(index(`DOMAIN-SUFFIX,${domain},开启代理`) < index('GEOSITE,CN,DIRECT'));
     }
     for (const host of ['stun.l.google.com', 'stun.voip.blackberry.com', 'global.stun.twilio.com', 'stun.cloudflare.com']) {
@@ -23,6 +23,8 @@ for (const file of ['clash_script_x.js', 'clash_script_x0.js']) {
     }
     assert.ok(config.rules.every(rule => !/,(Google服务|DNS检测|WebRTC代理)(,|$)/u.test(rule)));
     assert.ok(config.dns.nameserver.every(server => server.endsWith('#开启代理')));
+    assert.deepEqual(config.dns['nameserver-policy']['+.every1dns.net'], ['https://8.8.4.4/dns-query#开启代理']);
+    assert.ok(config.dns['fake-ip-filter'].includes('+.every1dns.net'));
     for (const servers of Object.values(config.dns['nameserver-policy'])) {
       assert.ok(servers.every(server => !/#(Google服务|DNS检测|WebRTC代理)$/u.test(server)));
     }

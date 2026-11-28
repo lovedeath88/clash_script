@@ -17,6 +17,7 @@ function main(config) {
   config["dns"]["fake-ip-range"] = "198.18.0.1/16";
   config["dns"]["fake-ip-filter-mode"] = "blacklist";
   config["dns"]["fake-ip-filter"] = [
+    "+.every1dns.net",
     "stun.*.*","stun.l.google.com","+.lan","+.local",
     "*.microsoft.com","*.windows.com","*.xboxlive.com",
     "dns.msftncsi.com","www.gstatic.com","*.nvidia.com",
@@ -34,6 +35,8 @@ function main(config) {
   config["dns"]["direct-nameserver"] = ["https://223.5.5.5/dns-query","https://doh.pub/dns-query"]; // 直连流量DNS（国内DoH）
   config["dns"]["nameserver-policy"] = {"geosite:private,cn": ["https://223.5.5.5/dns-query", "https://doh.pub/dns-query"], "+.browserleaks.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.browserleaks.org": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.browserleaks.net": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.ipcheck.ing": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "stun.l.google.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "stun1.l.google.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "stun2.l.google.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "stun3.l.google.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "stun4.l.google.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "stun.voip.blackberry.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "global.stun.twilio.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "stun.cloudflare.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.google.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.google.co.jp": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.google.com.hk": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.google.co.uk": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.googleapis.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.gstatic.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.googleusercontent.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.ggpht.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.google": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.goog": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.withgoogle.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.gvt1.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.gvt2.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"]}; // 国内域名策略
   config["dns"]["respect-rules"] = true; // DNS遵循规则分流
+  // 此探针使用 Cloudflare 时可能返回解析器内部回环地址；指定 Google DoH，仍走当前代理。
+  config["dns"]["nameserver-policy"]["+.every1dns.net"] = ["https://8.8.4.4/dns-query#开启代理"];
 
   if (!config["rules"]) config["rules"] = [];
 
@@ -414,6 +417,7 @@ function main(config) {
     "DOMAIN-SUFFIX,browserleaks.org,开启代理",
     "DOMAIN-SUFFIX,browserleaks.net,开启代理",
     "DOMAIN-SUFFIX,ipcheck.ing,开启代理",
+    "DOMAIN-SUFFIX,every1dns.net,开启代理",
     "DOMAIN,stun.l.google.com,开启代理",
     "DOMAIN,stun1.l.google.com,开启代理",
     "DOMAIN,stun2.l.google.com,开启代理",
