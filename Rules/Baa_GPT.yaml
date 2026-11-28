@@ -1,12 +1,46 @@
-# GPT 专用规则：独立维护，不由通用 AI 自动同步流程修改。
+# OpenAI / ChatGPT / Codex → GPT；独立维护
+# classical 规则只包含匹配条件；策略由扩展脚本的 RULE-SET 指定。
 payload:
+
+# > OpenAI / ChatGPT / Codex 域名与依赖服务
+  - DOMAIN,cdn.openaimerge.com # OpenAI Merge CDN
+  - DOMAIN,cdn.workos.com # WorkOS CDN
+  - DOMAIN,forwarder.workos.com # WorkOS转发
+  - DOMAIN,humb.apple.com # Apple Humb
+  - DOMAIN,images.workoscdn.com # WorkOS图片CDN
+  - DOMAIN,o207216.ingest.sentry.io # Sentry采集
+  - DOMAIN,o33249.ingest.sentry.io # Sentry采集
+  - DOMAIN,openai-api.arkoselabs.com # OpenAI安全验证
+  - DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net # OpenAI Azure后端
+  - DOMAIN,openaicomproductionae4b.blob.core.windows.net # OpenAI Azure存储
+  - DOMAIN,production-openaicom-storage.azureedge.net # OpenAI Azure CDN
+  - DOMAIN,setup.workos.com # WorkOS设置
+  - DOMAIN,workos.imgix.net # WorkOS Imgix
+  - DOMAIN-KEYWORD,chatgpt # ChatGPT
+  - DOMAIN-KEYWORD,openai # OpenAI关键词
+  - DOMAIN-KEYWORD,openaiapi
+  - DOMAIN-KEYWORD,openaicom # OpenAI Com关键词
+  - DOMAIN-KEYWORD,openaicom-api # OpenAI API关键词
+  - DOMAIN-SUFFIX,chat.com # Chat.com
   - DOMAIN-SUFFIX,chatgpt.com
-  - DOMAIN-SUFFIX,openai.com
-  - DOMAIN-SUFFIX,oaistatic.com
-  - DOMAIN-SUFFIX,oaiusercontent.com
   - DOMAIN-SUFFIX,chatgpt.livekit.cloud
-  - PROCESS-NAME-REGEX,(?i)^(codex|chatgpt)\.exe$
+  - DOMAIN-SUFFIX,chatgpt.site
+  - DOMAIN-SUFFIX,dalle.com # OpenAI DALL·E
+  - DOMAIN-SUFFIX,oaistatic.com
+  - DOMAIN-SUFFIX,oaistatsig.com
+  - DOMAIN-SUFFIX,oaiusercontent.com
+  - DOMAIN-SUFFIX,openai.com
+  - DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
+  - DOMAIN-SUFFIX,openaiapi-site.azureedge.net # OpenAI API Azure CDN
+  - DOMAIN-SUFFIX,openaiapi.com # OpenAI API域名
+  - DOMAIN-SUFFIX,openaicom.imgix.net # OpenAI图片处理
+  - DOMAIN-SUFFIX,sora.com # OpenAI Sora视频
+
+# > OpenAI 后端通配域名
   - DOMAIN-WILDCARD,chatgpt-api-*.*.azurefd.net
   - DOMAIN-WILDCARD,chatgpt-async-webps-prod-*.webpubsub.azure.com
   - DOMAIN-WILDCARD,openaicom*.azurefd.net
   - DOMAIN-WILDCARD,openaicom-api-*.*.windows.net
+
+# > Codex / ChatGPT 进程
+  - PROCESS-NAME-REGEX,(?i)^(codex(?:-code-mode-host|-windows-sandbox-service|-computer-use-swift)?|chatgpt)\.exe$ # Codex 桌面端、CLI、扩展后端及专用辅助进程；不匹配通用 node.exe

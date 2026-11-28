@@ -1,4 +1,7 @@
+# 番剧补充 → 番剧分流
+# classical 规则只包含匹配条件；策略由扩展脚本的 RULE-SET 指定。
 payload:
+
 # > 番剧网站
-  - DOMAIN-SUFFIX,acg.rip #ACG动漫
-  - DOMAIN-SUFFIX,girigirilove.com #giri番剧
+  - DOMAIN-SUFFIX,acg.rip # ACG动漫
+  - DOMAIN-SUFFIX,girigirilove.com # giri番剧

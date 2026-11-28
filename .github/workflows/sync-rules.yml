@@ -2,8 +2,7 @@ name: Propose AI rule updates
 
 on:
   schedule:
-    # 每天 UTC 2:00（北京时间 10:00）检查一次
-    - cron: '0 2 * * *'
+    - cron: '0 2 * * *' # 北京时间每天 10:00
   workflow_dispatch:
   push:
     branches: [main]
@@ -22,242 +21,89 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
         with:
           ref: main
-
-      - name: Setup Python
-        uses: actions/setup-python@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-
       - name: Download & Merge Rules
         run: |
           python3 << 'PYEOF'
-          import urllib.request
+          import fnmatch
           import re
-          import os
+          import urllib.request
+          from pathlib import Path
 
-          # ====== 配置 ======
-          REMOTE_URL = "https://raw.githubusercontent.com/shangrenxi/Rules/refs/heads/master/rules/AI.list"
-          AGENT_FILE = "Rules/Baa_Agent.yaml"
-          USA_FILE = "Rules/Baa_USA.yaml"
-          RULE_FILES = [AGENT_FILE, USA_FILE, "Rules/Baa_CN.yaml", "Rules/Baa_GPT.yaml", "Rules/Baa_Google.yaml"]
+          SOURCE = 'https://raw.githubusercontent.com/shangrenxi/Rules/refs/heads/master/rules/AI.list'
+          TYPES = {'DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD', 'DOMAIN-WILDCARD'}
+          TARGETS = {'Baa_Agent': '上游 AI 服务补充', 'Baa_USA': '上游国外服务补充'}
+          # 仅作候选分类；GPT/Google 的具体规则以独立文件为准。
+          SPECIAL = ('openai', 'chatgpt', 'oaistatsig', 'google', 'gemini', 'antigravity', 'gstatic', 'ggpht', 'withgoogle', 'colab')
+          INFRA = ('adobe', 'cloudflare', 'stripe', 'arkoselabs', 'livekit.cloud', 'segment', 'statsig', 'featureassets.org', 'prodregistryv2.org', 'honeycomb', 'sendgrid', 'any.do', 'asana.', 'buffer.', 'bufferapp.', 'zapier.', 'slidesgo.', 'tealhq.', 'wondershare.', 'wp.com', 'bingapis.', 'edgeservices.bing')
 
-          # 跳过的关键词（NTP / 时间服务器等非 AI 规则）
-          SKIP_KEYWORDS = [
-              'time.', 'ntp.', 'pool.ntp', 'utcnist', 'ut1-', 's2csntp',
-              'apple-relay',
-          ]
+          def rules(path):
+              result = []
+              for line in path.read_text(encoding='utf-8').splitlines():
+                  match = re.match(r'\s+- (.+)', line)
+                  if match:
+                      result.append(','.join(p.strip() for p in match[1].split('#', 1)[0].strip().split(',')))
+              return result
 
-          # 分类映射：AI 相关 -> Baa_Agent.yaml
-          AI_KEYWORDS_MAP = {
-              'anthropic_claude': ['clau.de', 'claude', 'anthropic', 'datadog', 'sift'],
-              'openai_chatgpt': ['openai', 'chatgpt', 'dalle.com', 'oai', 'workos', 'sentry.io', 'humb.apple'],
-              'coze_cici_bytedance': ['coze', 'cici', 'dola', 'byted', 'byteoversea', 'yhgfb', 'itobsns',
-                                      'appsflyer', 'oceanapi', 'pipopay', 'ttwstatic', 'byteintlapi'],
-              'google_gemini': ['gemini', 'googleapis', 'gstatic', 'ggpht', 'ytimg',
-                                'doubleclick', 'googletagmanager', 'google-analytics', 'antigravity',
-                                'aida.goo', 'open-vsx', 'exp-tas', 'cloudcode-pa', 'opal.',
-                                'learnyourway', 'stax.withgoogle', 'csp.withgoogle', 'colab',
-                                'firebase.studio', 'notebooklm.goog', 'jules.google', 'withgoogle',
-                                'autodraw', 'secretmanager.goog', 'aiplatform.goog',
-                                'cloudacompanion.goog', 'lcontent-', 'ipv4.google', 'clients6.',
-                                'clients4.', 'h3.google', 'ogs.google', 'g.ai', 'ai.google',
-                                'fonts.googleapis', 'fonts.gstatic', 'ssl.gstatic', 'maps.gstatic',
-                                'oauth2.googleapis', 'content-autofill', 'speech.googleapis',
-                                'www.googleapis', 'www.googletagmanager', 'maps.googleapis',
-                                'googleads.g', 'static.doubleclick', 'td.doubleclick',
-                                'labs.google'],
-              'meta_ai': ['meta.com/ai', 'meta.com/imagine', 'llama.com', 'imagine.meta'],
-              'microsoft_copilot_azure': ['copilot.cloud.microsoft', 'copilotstudio.microsoft',
-                                          'm365copilot', 'msunlimitedcloudsummit', 'microsoftcloudsummit',
-                                          'cortana.ai', 'githubcopilot.com', 'playwright.azureedge',
-                                          'search.windows.net', 'inference.ml.azure', 'azureml.ms',
-                                          'customtranslator.azure', 'cognitiveservices.azure',
-                                          'api.cognitive.microsoft', 'api.cognitive.azure',
-                                          'stt.speech.azure'],
-              'mistral_perplexity_poe_xai': ['mistral.ai/console', 'perplexity-ai.cloudflareaccess',
-                                             'pplx-res.cloudinary', 'perplexity.ai', 'pplx.ai',
-                                             'poecdn.net', 'api.x.ai', 'xai.chronosphere',
-                                             'hyperbolic'],
-              'adobe_canva_design': ['adobe.com/clio', 'dc-genai.adobe', 'firefly-api.adobe',
-                                     'sensei.adobe', 'canva.site', 'canva.dev', 'canva.com',
-                                     'zeetings.com', 'smartmockups.com', 'fal.ai'],
-              'dev_tools_ide_browser': ['trae-api-sg.mchost.guru', 'trae.ai', 'traeapi.us',
-                                        'factory.ai', 'api.jetbrains.ai', 'jetbrains.ai',
-                                        'vercel.com', 'vercel.sh', 'ethyca.com', 'zed.dev',
-                                        'codebuddy.ai', 'kiro.dev', 'devv.ai', 'devv.featurebase',
-                                        'arc.net', 'diabrowser.engineering', 'deta.space',
-                                        'deta.surf', 'strawberrybucket.xyz', 'strawberrybrowserapi'],
-              'api_providers': ['openrouter.ai', 'together.ai', 'jina.ai', 'api.hyperbolic.xyz',
-                               'hyperbolic.ai'],
-          }
+          def covered(candidate, existing):
+              kind, value = candidate.split(',', 1)
+              for rule in existing:
+                  if rule == candidate:
+                      return True
+                  parts = rule.split(',')
+                  if kind not in {'DOMAIN', 'DOMAIN-SUFFIX'} or parts[0] not in TYPES:
+                      continue
+                  target = parts[1]
+                  if parts[0] == 'DOMAIN-SUFFIX' and (value == target or value.endswith('.' + target)):
+                      return True
+                  if kind == 'DOMAIN' and parts[0] == 'DOMAIN-WILDCARD' and fnmatch.fnmatchcase(value, target):
+                      return True
+              return False
 
-          # 非但属于国外服务的规则 -> Baa_USA.yaml（基础设施、效率工具等）
-          USA_KEYWORDS_MAP = {
-              'usa_adobe_subdomain': ['firefly.adobe.com', 'firefly-ai.adobe.io', 'firefly-cliov2.adobe.com',
-                                      'firefly-ps.adobe.io', 'clio-assets.adobe.com', 'dc-genai-',
-                                      'senseimds.adobe.io', 'senseicore.adobe.io', 'mds-cdn.infra.adobesensei.io',
-                                      'pre-signed-firefly'],
-              'usa_infra_cdns_payment': ['challenges.cloudflare.com', 'gateway.ai.cloudflare.com',
-                                         'cp2.cloudflare.com', 'js.stripe.com', 'stripe.network',
-                                         'stripecdn.com', 'arkoselabs.com', 'host.livekit.cloud',
-                                         'turn.livekit.cloud'],
-              'usa_analytics_monitoring': ['segment.com', 'segmentify.com', 'statsig.com',
-                                           'featureassets.org', 'prodregistryv2.org', 'honeycomb.io',
-                                           'ct.sendgrid.net'],
-              'usa_productivity_tools': ['any.do', 'asana.com', 'asana.biz', 'buffer.com',
-                                         'bufferapp.com', 'zapier.com', 'slidesgo.com', 'tealhq.com',
-                                         'wondershare.com', 'wp.com', 'suno.com', 'clock.isc.org',
-                                         'bingapis.com', 'edgeservices.bing.com'],
-          }
-          # ==================
-
-          def is_ai_related(rule):
-              for kw in SKIP_KEYWORDS:
-                  if kw.lower() in rule.lower():
-                      return False
-              return True
-
-          def classify_rule(rule, keywords_map):
-              for cat, kws in keywords_map.items():
-                  for kw in kws:
-                      if kw.lower() in rule.lower():
-                          return cat
-              return None
-
-          print(">>> 下载远程 AI.list ...")
-          req = urllib.request.Request(REMOTE_URL, headers={"User-Agent": "Mozilla/5.0"})
-          with urllib.request.urlopen(req, timeout=30) as resp:
-              remote_content = resp.read().decode("utf-8")
-
-          remote_rules = set()
-          for line in remote_content.splitlines():
-              line = line.strip()
-              if not line or line.startswith("#"):
+          local = [rule for path in sorted(Path('Rules').glob('*.yaml')) for rule in rules(path)]
+          specialized = rules(Path('Rules/Baa_GPT.yaml')) + rules(Path('Rules/Baa_Google.yaml'))
+          request = urllib.request.Request(SOURCE, headers={'User-Agent': 'clash-rule-review'})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              upstream = response.read().decode('utf-8')
+          if not upstream.strip():
+              raise RuntimeError('上游规则为空，本次不生成更新')
+          additions = {name: set() for name in TARGETS}
+          for line in upstream.splitlines():
+              parts = [part.strip() for part in line.split('#', 1)[0].strip().split(',')]
+              if len(parts) != 2 or parts[0] not in TYPES or not re.fullmatch(r'[A-Za-z0-9_.*?\-]+', parts[1]):
                   continue
-              # Only accept simple domain rules, never policy targets or YAML content.
-              parts = line.split(",")
-              if len(parts) != 2 or parts[0] not in {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD"}:
+              rule = parts[0] + ',' + parts[1].lower()
+              value = parts[1].lower()
+              if re.search(r'(^|[.\-])(ntp\d*|time\d*)([.\-]|$)|e-timing', value) or 'apple-relay' in value:
                   continue
-              if not re.fullmatch(r"[A-Za-z0-9_.*?\-]+", parts[1]):
+              if covered(rule, local) or covered(rule, specialized) or any(word in value for word in SPECIAL):
                   continue
-              remote_rules.add(line)
-
-          all_local_rules = set()
-          for fpath in RULE_FILES:
-              if os.path.exists(fpath):
-                  with open(fpath, "r", encoding="utf-8") as f:
-                      content = f.read()
-                  for m in re.finditer(r"^  - (.+)$", content, re.MULTILINE):
-                      rule = m.group(1).split("#")[0].strip()
-                      if rule:
-                          all_local_rules.add(rule)
-
-          missing = sorted(remote_rules - all_local_rules)
-
-          if not missing:
-              print(">>> 没有新规则，无需更新")
-              exit(0)
-
-          print(f">>> 远程 {len(remote_rules)} 条，本地 {len(all_local_rules)} 条")
-          print(f">>> 发现 {len(missing)} 条缺失规则")
-
-          # 过滤 NTP / 时间服务器
-          ai_missing = [r for r in missing if is_ai_related(r)]
-          skipped = [r for r in missing if not is_ai_related(r)]
-          print(f">>> AI相关: {len(ai_missing)}, 跳过(NTP/时间): {len(skipped)}")
-
-          # 分类到 Agent 或 USA
-          agent_rules = {}
-          usa_rules = {}
-          uncategorized = []
-
-          for rule in ai_missing:
-              cat = classify_rule(rule, AI_KEYWORDS_MAP)
-              if cat in {"openai_chatgpt", "google_gemini"}:
-                  continue  # GPT and Google are maintained separately, never auto-edited.
-              if cat:
-                  agent_rules.setdefault(cat, []).append(rule)
+              target = 'Baa_USA' if any(word in value for word in INFRA) else 'Baa_Agent'
+              additions[target].add(rule)
+          for name, title in TARGETS.items():
+              path = Path('Rules') / (name + '.yaml')
+              marker = '# > ' + title
+              content = path.read_text(encoding='utf-8')
+              head, found, tail = content.partition(marker)
+              current = set(rules(path))
+              added = additions[name] - current
+              if not added:
                   continue
-              cat = classify_rule(rule, USA_KEYWORDS_MAP)
-              if cat:
-                  usa_rules.setdefault(cat, []).append(rule)
-                  continue
-              uncategorized.append(rule)
-
-          # 输出分类结果
-          total_added = 0
-          changed = False
-
-          # === 写入 Baa_Agent.yaml ===
-          if agent_rules or uncategorized:
-              with open(AGENT_FILE, "r", encoding="utf-8") as f:
-                  content = f.read()
-
-              insert_lines = []
-              insert_lines.append("\n# =============================================================================\n")
-              insert_lines.append("# 上游 AI 核心规则候选更新\n")
-              insert_lines.append("# =============================================================================\n\n")
-
-              for cat, rules in sorted(agent_rules.items()):
-                  if rules:
-                      insert_lines.append(f"# >> {cat}\n")
-                      for r in rules:
-                          insert_lines.append(f"  - {r}\n")
-                      insert_lines.append("\n")
-
-              if uncategorized:
-                  insert_lines.append(f"# >> 未分类 ({len(uncategorized)})\n")
-                  for r in uncategorized:
-                      insert_lines.append(f"  - {r}\n")
-                  insert_lines.append("\n")
-
-              with open(AGENT_FILE, "a", encoding="utf-8") as f:
-                  f.writelines(insert_lines)
-
-              agent_count = sum(len(v) for v in agent_rules.values()) + len(uncategorized)
-              print(f">>> Baa_Agent.yaml: +{agent_count} 条")
-              total_added += agent_count
-              changed = True
-
-          # === 写入 Baa_USA.yaml ===
-          if usa_rules:
-              with open(USA_FILE, "r", encoding="utf-8") as f:
-                  content = f.read()
-
-              insert_lines = []
-              insert_lines.append("\n# =============================================================================\n")
-              insert_lines.append("# 上游国外服务规则候选更新\n")
-              insert_lines.append("# =============================================================================\n\n")
-
-              for cat, rules in sorted(usa_rules.items()):
-                  if rules:
-                      insert_lines.append(f"# >> {cat}\n")
-                      for r in rules:
-                          insert_lines.append(f"  - {r}\n")
-                      insert_lines.append("\n")
-
-              with open(USA_FILE, "a", encoding="utf-8") as f:
-                  f.writelines(insert_lines)
-
-              usa_count = sum(len(v) for v in usa_rules.values())
-              print(f">>> Baa_USA.yaml: +{usa_count} 条")
-              total_added += usa_count
-              changed = True
-
-          if skipped:
-              print(f">>> 已跳过 {len(skipped)} 条 (NTP/时间服务器):")
-              for r in skipped[:10]:
-                  print(f"    ~ {r}")
-              if len(skipped) > 10:
-                  print(f"    ... 等共 {len(skipped)} 条")
-
-          print(f"\n>>> 总计新增: {total_added} 条规则")
+              # 固定末尾补充区，合并排序；不再按运行日期追加历史区块。
+              existing = set()
+              if found:
+                  for line in tail.splitlines():
+                      if line.strip().startswith('- '):
+                          existing.add(line.strip()[2:].split('#', 1)[0].strip())
+              block = '\n'.join('  - ' + r for r in sorted(existing | added))
+              path.write_text(head.rstrip() + '\n\n' + marker + '\n' + block + '\n', encoding='utf-8')
+              print(name + ': +' + str(len(added)))
           PYEOF
-
       - name: Create or update rule review PR
         uses: peter-evans/create-pull-request@v8
         with:
@@ -267,12 +113,10 @@ jobs:
           commit-message: "chore(rules): propose upstream AI rule additions"
           title: "规则更新：审核上游新增 AI 规则"
           body: |
-            自动检查上游 AI.list 后提出的新增规则，请审核分类及分流影响后手动合并。
-
-            - 仅更新 Rules/Baa_Agent.yaml 和 Rules/Baa_USA.yaml。
-            - GPT、Google 分别由 Rules/Baa_GPT.yaml 和 Rules/Baa_Google.yaml 独立维护，本流程不修改。
-            - 不删除现有规则，不修改国内规则、扩展脚本、图标或节点选择。
-            - 不直接提交 main，不启用自动合并；后续新增规则更新同一个 PR。
+            自动检查上游 AI.list 后提出的候选更新，请审核分类及分流影响后手动合并。
+            仅更新 Baa_Agent.yaml、Baa_USA.yaml；不修改 GPT、Google、国内、系统规则或扩展脚本。
+            GPT 包含 OpenAI、ChatGPT 和 Codex，Google 包含 Gemini 和 Antigravity，均独立维护。
+            无变化不创建 PR，后续更新复用同一 PR，不直接写入 main，不自动合并。
           add-paths: |
             Rules/Baa_Agent.yaml
             Rules/Baa_USA.yaml

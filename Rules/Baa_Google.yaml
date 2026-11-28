@@ -1,16 +1,51 @@
-# Google 专用规则：独立维护，不由通用 AI 自动同步流程修改。
+# Google 专用 → Google；独立维护
+# classical 规则只包含匹配条件；策略由扩展脚本的 RULE-SET 指定。
 payload:
-  - DOMAIN-SUFFIX,google.com
-  - DOMAIN-SUFFIX,google.co.jp
-  - DOMAIN-SUFFIX,google.com.hk
-  - DOMAIN-SUFFIX,google.co.uk
-  - DOMAIN-SUFFIX,googleapis.com
-  - DOMAIN-SUFFIX,gstatic.com
-  - DOMAIN-SUFFIX,googleusercontent.com
+
+# > Google / Gemini / Antigravity 域名与依赖服务
+  - DOMAIN,safebrowsing.googleapis-cn.com # Google安全浏览国内版
+  - DOMAIN-KEYWORD,aistudio # Google AI Studio
+  - DOMAIN-KEYWORD,alkalicore-pa.clients6.google.com # Google核心后端
+  - DOMAIN-KEYWORD,colab # Google Colab
+  - DOMAIN-KEYWORD,developerprofiles # Google开发者
+  - DOMAIN-KEYWORD,generativelanguage # Google Generative Language
+  - DOMAIN-KEYWORD,labs.google # Google Labs关键词
+  - DOMAIN-SUFFIX,ai.google.dev # Google AI开发者
+  - DOMAIN-SUFFIX,autodraw.com # AutoDraw
+  - DOMAIN-SUFFIX,deepmind.com # DeepMind
+  - DOMAIN-SUFFIX,default.exp-tas.com # Exp TAS
+  - DOMAIN-SUFFIX,firebase.studio # Firebase Studio
+  - DOMAIN-SUFFIX,g.ai # Google AI短域名
   - DOMAIN-SUFFIX,ggpht.com
-  - DOMAIN-SUFFIX,google
   - DOMAIN-SUFFIX,goog
-  - DOMAIN-SUFFIX,withgoogle.com
+  - DOMAIN-SUFFIX,google
+  - DOMAIN-SUFFIX,google-analytics.com # Google分析
+  - DOMAIN-SUFFIX,google.co.jp
+  - DOMAIN-SUFFIX,google.co.uk
+  - DOMAIN-SUFFIX,google.com
+  - DOMAIN-SUFFIX,google.com.hk
+  - DOMAIN-SUFFIX,googleads.g.doubleclick.net # Google Ads
+  - DOMAIN-SUFFIX,googleai.com # Google AI
+  - DOMAIN-SUFFIX,googleapis.com
+  - DOMAIN-SUFFIX,googleusercontent.com
+  - DOMAIN-SUFFIX,gstatic.com
   - DOMAIN-SUFFIX,gvt1.com
   - DOMAIN-SUFFIX,gvt2.com
+  - DOMAIN-SUFFIX,gvt3.com # Google Video Transcoding
+  - DOMAIN-SUFFIX,i.ytimg.com # YouTube图片
+  - DOMAIN-SUFFIX,open-vsx.org # Open VSX
+  - DOMAIN-SUFFIX,static.doubleclick.net # Doubleclick静态
+  - DOMAIN-SUFFIX,td.doubleclick.net # Doubleclick TD
+  - DOMAIN-SUFFIX,withgoogle.com
+  - DOMAIN-SUFFIX,www.googletagmanager.com # GTM
+  - DOMAIN-WILDCARD,*-pa.clients*.google.com # Google Clients PA通配
+  - DOMAIN-WILDCARD,*-pa.googleapis.com # PA通配
+  - DOMAIN-WILDCARD,antigravity*.us-central*.run.app
+  - DOMAIN-WILDCARD,antigravity-auto-updater-*.us-central*.run.app # 自动更新通配
+  - DOMAIN-WILDCARD,encrypted-tbn*.gstatic.com # 加密TBN通配
+  - DOMAIN-WILDCARD,lcontent-*.googleapis.com # Lcontent通配
+  - DOMAIN-WILDCARD,lh*.google.com # LH Google通配
+  - DOMAIN-WILDCARD,lh*.googleusercontent.com # LH Googleusercontent通配
+
+# > Antigravity 进程
   - PROCESS-NAME-REGEX,(?i)^antigravity\.exe$
