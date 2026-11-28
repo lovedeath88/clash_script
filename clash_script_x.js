@@ -528,7 +528,18 @@ function main(config) {
         "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_Communication.yaml",
       "path": "./Rules/Baa_Communication.yaml",
     },
-    // 常见 UDP STUN 端口；国内目的地址直连，其余使用“开启代理”。
+    // 常见浏览器的 UDP：覆盖任意目的端口，避免 STUN 使用其他端口绕过保护。
+    "Baa_BrowserUDP": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "interval": 86400,
+      "user-agent": "Clash/1.17.0",
+      "url":
+        "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_BrowserUDP.yaml",
+      "path": "./Rules/Baa_BrowserUDP.yaml",
+    },
+    // 常用 STUN/TURN 端口：不按服务器所在地放行；匹配后代理不可用则阻断。
     "Baa_STUN": {
       "type": "http",
       "behavior": "classical",
@@ -699,14 +710,17 @@ function main(config) {
 
   // 6. 匹配顺序。条件从上到下生效；策略在这里指定，规则文件只保存匹配条件。
   config["rules"] = [
-    // 本机、局域网、时间同步和明确的通信服务域名优先直连。
+    // 私有目标保留直连；公网浏览器 UDP 和常用 STUN/TURN 端口先执行隐私保护。
     "GEOSITE,private,DIRECT",
     "GEOIP,LAN,DIRECT,no-resolve",
+    // 相同条件紧跟 REJECT：节点不支持 UDP 时，禁止继续落到国内直连或兜底规则。
+    "RULE-SET,Baa_BrowserUDP,开启代理",
+    "RULE-SET,Baa_BrowserUDP,REJECT",
+    "RULE-SET,Baa_STUN,开启代理",
+    "RULE-SET,Baa_STUN,REJECT",
+    // 其余本机、时间同步和通信服务按日常规则处理。
     "RULE-SET,Baa_System,DIRECT",
     "RULE-SET,Baa_Communication,DIRECT",
-    // 通用 UDP STUN：国内目标直连，其余跟随“开启代理”；不单独列测试服务器。
-    "AND,((RULE-SET,Baa_STUN),(GEOIP,CN)),DIRECT",
-    "RULE-SET,Baa_STUN,开启代理",
     // 专用服务按 GPT、Google 的选择分流。
     "RULE-SET,GPT,GPT",
     "RULE-SET,Google,Google",

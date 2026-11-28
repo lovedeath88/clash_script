@@ -1,8 +1,8 @@
-# 用途：匹配指定端口上的 UDP STUN 流量。
-# 出口：国内目的地址 DIRECT，其余“开启代理”；不执行端口拦截。
-# 维护：仅写匹配条件；策略及优先级在扩展脚本中定义。
+# 用途：常用 STUN/TURN 目的端口；端口匹配不等同于协议识别。
+# 出口：公网目标使用“开启代理”，不对国内服务器开放直连例外。
+# 边界：任意 UDP 端口的浏览器流量由 Baa_BrowserUDP 补充；不声称穷举所有应用。
+# 维护：私有目标前置直连；代理不支持 UDP 时由同条件 REJECT 阻断，避免落到后续直连。
 payload:
-  - AND,((NETWORK,UDP),(DST-PORT,3478))
-  - AND,((NETWORK,UDP),(DST-PORT,3479))
-  - AND,((NETWORK,UDP),(DST-PORT,19302))
-  - AND,((NETWORK,UDP),(DST-PORT,19305))
+  - DST-PORT,3478-3479
+  - DST-PORT,5349
+  - AND,((NETWORK,UDP),(DST-PORT,19302-19309))

@@ -33,21 +33,22 @@
 
 ## 分流规则
 
-| 文件                           | 匹配内容                                   | 处理策略                   |
-| ------------------------------ | ------------------------------------------ | -------------------------- |
-| `Rules/Baa_System.yaml`        | 本机、局域网、时间同步                     | DIRECT                     |
-| `Rules/Baa_Communication.yaml` | 腾讯/微信等通信服务域名                    | DIRECT                     |
-| `Rules/Baa_GPT.yaml`           | OpenAI、ChatGPT、Codex 域名及专用进程      | GPT                        |
-| `Rules/Baa_Google.yaml`        | Google、Gemini、Antigravity 域名及专用进程 | Google                     |
-| `Rules/Baa_CN.yaml`            | 自定义国内服务与应用                       | 关闭代理，默认 DIRECT      |
-| `Rules/Baa_USA.yaml`           | 通用国外服务，名称不代表固定美国出口       | 开启代理                   |
-| `Rules/Baa_Agent.yaml`         | 其他 AI、创作及开发服务                    | Ai智能                     |
-| `Rules/Baa_STUN.yaml`          | 常见 UDP STUN 端口                         | 国内目标直连，其余开启代理 |
-| `Rules/Baa_Final.yaml`         | 番剧补充                                   | 番剧分流                   |
+| 文件                           | 匹配内容                                   | 处理策略                  |
+| ------------------------------ | ------------------------------------------ | ------------------------- |
+| `Rules/Baa_System.yaml`        | 本机、局域网、时间同步                     | DIRECT                    |
+| `Rules/Baa_Communication.yaml` | 腾讯/微信等通信服务域名                    | DIRECT                    |
+| `Rules/Baa_GPT.yaml`           | OpenAI、ChatGPT、Codex 域名及专用进程      | GPT                       |
+| `Rules/Baa_Google.yaml`        | Google、Gemini、Antigravity 域名及专用进程 | Google                    |
+| `Rules/Baa_CN.yaml`            | 自定义国内服务与应用                       | 关闭代理，默认 DIRECT     |
+| `Rules/Baa_USA.yaml`           | 通用国外服务，名称不代表固定美国出口       | 开启代理                  |
+| `Rules/Baa_Agent.yaml`         | 其他 AI、创作及开发服务                    | Ai智能                    |
+| `Rules/Baa_BrowserUDP.yaml`    | 常见桌面浏览器的任意端口 UDP               | 开启代理，不支持则 REJECT |
+| `Rules/Baa_STUN.yaml`          | 常用 STUN/TURN 目的端口                    | 开启代理，不支持则 REJECT |
+| `Rules/Baa_Final.yaml`         | 番剧补充                                   | 番剧分流                  |
 
-优先级：本机/系统及国内通信 → 通用 UDP STUN（国内目的地址直连，其他开启代理）→ GPT、Google → 国内目的 IP → 广告、隐私、自定义服务 → 公共代理分类 → 黑白名单。
+优先级：私有目标 → 浏览器 UDP、常用 STUN/TURN 端口保护 → 系统及国内通信 → GPT、Google → 国内目的 IP → 广告、隐私、自定义服务 → 公共代理分类 → 黑白名单。
 
-国内直连使用目的 IP 的 GEOIP CN 和明确维护的 Baa_CN 规则，不再把“可在国内访问”的宽泛域名分类直接视为国内业务。移除了重复的国内域名/网段订阅入口；国内业务规则补充百度、阿里、京东、网易等常用根域名，避免这些服务使用海外 CDN 时误走代理。通用 STUN 优先于 Google 等服务域名，避免把其他网页的 WebRTC 连通性协商归入 Google 的独立出口。
+国内直连使用目的 IP 的 GEOIP CN 和明确维护的 Baa_CN 规则，不再把“可在国内访问”的宽泛域名分类直接视为国内业务。移除了重复的国内域名/网段订阅入口；国内业务规则补充百度、阿里、京东、网易等常用根域名，避免这些服务使用海外 CDN 时误走代理。浏览器 UDP 与常用 STUN/TURN 端口优先于国内直连和 Google 等服务分类，统一走“开启代理”；网页本身的 TCP 连接仍按服务分组。
 
 GPT、Google 和“开启代理”分别保存自己的选择。GPT、Google 选“开启代理”时才继承通用出口。“开启代理”默认从“全部节点”选择，保留 DIRECT 供主动直连。地区组和全部节点组没有可用节点时使用 REJECT，不自动回退直连。通信服务按域名和目的 IP 直连，访问其他目标继续参与正常分流。Node、Python、Git、VS Code、通用浏览器及通信应用不按整个进程直接放行；移除了未经逐项审核的外部应用进程直连列表。GPT/Codex、Google/Antigravity 的专用进程策略按明确的服务需求保留。
 
@@ -57,9 +58,13 @@ GPT、Google 和“开启代理”分别保存自己的选择。GPT、Google 选
 
 保留日常 DNS 防泄漏配置：TUN 严格路由、UDP/TCP 53 接管、默认 DoH 经“开启代理”、GPT/Google 通过各自策略组连接 DoH。直连连接及代理节点域名使用国内 DoH；仅本地私有域名预先指定国内解析，不再根据宽泛 CN 域名分类把公共查询提前交给国内 DNS。脚本完整定义 DNS，不继承机场原文中未知的 fallback 上游。TUN 开关由客户端控制。
 
-检测网站按同一套日常规则分流，没有 BrowserLeaks、IPCheck、every1dns 等检测域名专用规则，也没有为其单独指定解析器、排除 Fake-IP 或固定出口。STUN 依正常服务归属、国内分类及通用 UDP 规则处理，不对测试站列出的 STUN 域名单独放行或拦截。
+检测网站按同一套日常规则分流，没有 BrowserLeaks、IPCheck、every1dns 等检测域名专用规则，也没有为其单独指定解析器、排除 Fake-IP 或固定出口。浏览器 UDP 不限目的端口，常用 STUN/TURN 端口不分国内外；规则匹配后若所选节点不支持 UDP，紧随的同条件 REJECT 阻止继续匹配到直连规则。节点支持 UDP 但连接失败时，同样不会自动改用直连。保护适用于日常网页，不对测试站列出的服务器单独放行或拦截。
 
 泄漏检查应记录实际使用模式、命中规则、连接链路、DNS 与 WebRTC 结果。系统代理与 TUN 分别测试；失败、超时或回环地址保留为异常，不为得到“通过”结果更换出口或添加检测专属规则。多个服务组可使用不同代理出口，出口不一致本身不等于本机 IP 泄漏。
+
+TUN 接管流量后仍执行分流规则，DIRECT 连接仍会暴露真实公网出口；仅开启 TUN 不等于所有连接都经代理。浏览器公网 UDP（包括国内 QUIC、语音和视频）走代理，可能增加延迟，节点不支持 UDP 时会阻断；普通网页通常可回落 TCP。浏览器进程范围在 Baa_BrowserUDP 中明确列出，未列出的内嵌浏览器、任意端口 TCP STUN/TURN 不在完整覆盖范围内。脚本不能改写浏览器生成的本机网卡 host candidate，也不能保证代理出口与网页服务组相同。主动将“开启代理”选为 DIRECT 时，等于主动关闭这部分代理出口保护。
+
+黑白名单只控制最终 MATCH 的漏网流量，三个选项保持不变。在 Clash Verge 的“代理”页切换时，旧连接的自动关闭由客户端设置“切换代理时自动关闭连接”（auto_close_connection）负责，扩展脚本只生成配置，不监听点击或操作连接 API。应保持该设置开启；无需额外后台服务。配置重载和订阅更新与代理页手动切换不同，已有连接不会因脚本内容变化自动迁移。
 
 国内外分类可能误判；账号地区资格、节点可达性和线路 UDP 支持需单独验证。检测页通过不能代替所有应用和网络场景的验证。
 
