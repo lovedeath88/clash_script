@@ -8,10 +8,10 @@ function main(config) {
   config["global-client-fingerprint"] = "chrome";
   config["geodata-mode"] = true;
 
-  // ====================== 防泄漏配置 + 满血 DNS ======================
+  // ====================== 国内外 DNS 分流 ======================
   if (!config["dns"]) config["dns"] = {};
   config["dns"]["enable"] = true;
-  config["dns"]["listen"] = "0.0.0.0:1053";
+  config["dns"]["listen"] = "127.0.0.1:1053";
   config["dns"]["ipv6"] = false;
   config["dns"]["enhanced-mode"] = "fake-ip";
   config["dns"]["fake-ip-range"] = "198.18.0.1/16";
@@ -29,13 +29,16 @@ function main(config) {
     "localhost.work.weixin.qq.com"
   ];
   config["dns"]["default-nameserver"] = ["223.5.5.5","114.114.114.114"]; // 初始引导DNS（纯IP）
-  config["dns"]["nameserver"] = ["https://1.1.1.1/dns-query","https://8.8.4.4/dns-query","https://208.67.222.222/dns-query"]; // 默认DNS（国际，通过代理查询）
+  config["dns"]["nameserver"] = ["https://1.1.1.1/dns-query#开启代理","https://8.8.4.4/dns-query#开启代理"]; // 默认DNS（国际，通过代理查询）
   config["dns"]["proxy-server-nameserver"] = ["https://223.5.5.5/dns-query","https://doh.pub/dns-query"]; // 代理域名解析DNS（国内DoH）
   config["dns"]["direct-nameserver"] = ["https://223.5.5.5/dns-query","https://doh.pub/dns-query"]; // 直连流量DNS（国内DoH）
-  config["dns"]["nameserver-policy"] = {"geosite:private,cn":["https://223.5.5.5/dns-query","https://doh.pub/dns-query"]}; // 国内域名策略
+  config["dns"]["nameserver-policy"] = {"geosite:private,cn": ["https://223.5.5.5/dns-query", "https://doh.pub/dns-query"], "+.browserleaks.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.browserleaks.org": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.browserleaks.net": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.ipcheck.ing": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "stun.l.google.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "stun1.l.google.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "stun2.l.google.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "stun3.l.google.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "stun4.l.google.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "stun.voip.blackberry.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "global.stun.twilio.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "stun.cloudflare.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.google.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.google.co.jp": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.google.com.hk": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.google.co.uk": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.googleapis.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.gstatic.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.googleusercontent.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.ggpht.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.google": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.goog": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.withgoogle.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.gvt1.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"], "+.gvt2.com": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"]}; // 国内域名策略
   config["dns"]["respect-rules"] = true; // DNS遵循规则分流
 
   if (!config["rules"]) config["rules"] = [];
+
+  // Windows TUN：同时接管 UDP/TCP DNS，限制多网卡 DNS 外发。
+  config["tun"] = {...(config["tun"] || {}), "strict-route": true, "dns-hijack": ["any:53", "tcp://any:53"]};
 
   // ====================== 代理组配置 ======================
   // ==================== 不禁用倍率模式 ======================
@@ -53,14 +56,14 @@ function main(config) {
       ...groupBaseOption,
       "name": "Ai智能",
       "type": "select",
-      "proxies": ["🇺🇸美国测速⚡", "🇺🇸美国手动", "🇯🇵日本测速⚡", "🇯🇵日本手动", "🇹🇼台湾测速⚡", "🇹🇼台湾手动", "🇸🇬新加坡测速⚡", "🇸🇬新加坡手动", "关闭代理", "开启代理"],
+      "proxies": ["🇯🇵日本轮转🔁", "🇸🇬新加坡轮转🔁", "🇺🇸美国测速⚡", "🇺🇸美国手动", "🇯🇵日本测速⚡", "🇯🇵日本手动", "🇹🇼台湾测速⚡", "🇹🇼台湾手动", "🇸🇬新加坡测速⚡", "🇸🇬新加坡手动", "关闭代理", "开启代理"],
       "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/Ai.png"
     },
     {
       ...groupBaseOption,
       "name": "开启代理",
       "type": "select",
-      "proxies": ["DIRECT", "🇭🇰香港轮转🔁", "🇺🇸美国轮转🔁", "🇭🇰香港测速⚡", "🇭🇰香港手动", "🇯🇵日本测速⚡", "🇯🇵日本手动", "🇰🇷韩国测速⚡", "🇺🇸美国测速⚡", "🇺🇸美国手动", "🇸🇬新加坡测速⚡", "🇹🇼台湾测速⚡", "🇹🇼台湾手动"],
+      "proxies": ["DIRECT", "🇭🇰香港轮转🔁", "🇺🇸美国轮转🔁", "🇯🇵日本轮转🔁", "🇸🇬新加坡轮转🔁", "🇭🇰香港测速⚡", "🇭🇰香港手动", "🇯🇵日本测速⚡", "🇯🇵日本手动", "🇰🇷韩国测速⚡", "🇺🇸美国测速⚡", "🇺🇸美国手动", "🇸🇬新加坡测速⚡", "🇹🇼台湾测速⚡", "🇹🇼台湾手动"],
       "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/Airport.png"
     },
     {
@@ -128,7 +131,7 @@ function main(config) {
       "proxies": ["开启代理", "关闭代理", "🇭🇰香港测速⚡"],
       "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/Select.png"
     },
-    // 自动选择代理组（隐藏，仅用于分流）
+    // 故障回退组：按顺序选择可用节点，30 秒为健康检查间隔，并非定时更换 IP。
     {
       ...groupBaseOption,
       "name": "🇭🇰香港轮转🔁",
@@ -146,6 +149,24 @@ function main(config) {
       "lazy": false,
       "include-all": true,
       "filter": "(?i)^(?=.*(?:US|us|🇺🇸|America|美国)).*$"
+    },
+    {
+      ...groupBaseOption,
+      "name": "🇯🇵日本轮转🔁",
+      "type": "fallback",
+      "interval": 30,
+      "lazy": false,
+      "include-all": true,
+      "filter": "(?i)^(?=.*(?:JP|jp|🇯🇵|Japan|日本)).*$"
+    },
+    {
+      ...groupBaseOption,
+      "name": "🇸🇬新加坡轮转🔁",
+      "type": "fallback",
+      "interval": 30,
+      "lazy": false,
+      "include-all": true,
+      "filter": "(?i)^(?=.*(?:SG|sg|🇸🇬|singapore|新加坡)).*$"
     },
     {
       ...groupBaseOption,
@@ -255,7 +276,7 @@ function main(config) {
     },
     "applications": {
       ...ruleProviderCommon,
-      "behavior": "domain",
+      "behavior": "classical",
       "url": "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/applications.txt",
       "path": "./ruleset/loyalsoldier/applications.yaml"
     },
@@ -309,13 +330,13 @@ function main(config) {
     },
     "SteamCN": {
       ...ruleProviderCommon,
-      "behavior": "domain",
+      "behavior": "classical",
       "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/SteamCN/SteamCN.yaml",
       "path": "./ruleset/blackmatrix7/SteamCN.yaml"
     },
     "Epic": {
       ...ruleProviderCommon,
-      "behavior": "domain",
+      "behavior": "classical",
       "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Epic/Epic.yaml",
       "path": "./ruleset/blackmatrix7/Epic.yaml"
     },
@@ -366,9 +387,55 @@ function main(config) {
   };
 
   // 规则列表（按优先级排序）
+  // 国内应用及国内服务直连；Google、国外检测和 STUN 统一跟随“开启代理”。
   const rules = [
+    "PROCESS-NAME,Weixin.exe,DIRECT",
+    "PROCESS-NAME,WeChat.exe,DIRECT",
+    "PROCESS-NAME,WeChatAppEx.exe,DIRECT",
+    "PROCESS-NAME,WXWork.exe,DIRECT",
+    "PROCESS-NAME,WXWorkWeb.exe,DIRECT",
+    "PROCESS-NAME,WeCom.exe,DIRECT",
+    "PROCESS-NAME,wecom-agent.exe,DIRECT",
+    "PROCESS-NAME-REGEX,(?i)^antigravity\\.exe$,开启代理",
+    "DOMAIN-SUFFIX,google.com,开启代理",
+    "DOMAIN-SUFFIX,google.co.jp,开启代理",
+    "DOMAIN-SUFFIX,google.com.hk,开启代理",
+    "DOMAIN-SUFFIX,google.co.uk,开启代理",
+    "DOMAIN-SUFFIX,googleapis.com,开启代理",
+    "DOMAIN-SUFFIX,gstatic.com,开启代理",
+    "DOMAIN-SUFFIX,googleusercontent.com,开启代理",
+    "DOMAIN-SUFFIX,ggpht.com,开启代理",
+    "DOMAIN-SUFFIX,google,开启代理",
+    "DOMAIN-SUFFIX,goog,开启代理",
+    "DOMAIN-SUFFIX,withgoogle.com,开启代理",
+    "DOMAIN-SUFFIX,gvt1.com,开启代理",
+    "DOMAIN-SUFFIX,gvt2.com,开启代理",
+    "DOMAIN-SUFFIX,browserleaks.com,开启代理",
+    "DOMAIN-SUFFIX,browserleaks.org,开启代理",
+    "DOMAIN-SUFFIX,browserleaks.net,开启代理",
+    "DOMAIN-SUFFIX,ipcheck.ing,开启代理",
+    "DOMAIN,stun.l.google.com,开启代理",
+    "DOMAIN,stun1.l.google.com,开启代理",
+    "DOMAIN,stun2.l.google.com,开启代理",
+    "DOMAIN,stun3.l.google.com,开启代理",
+    "DOMAIN,stun4.l.google.com,开启代理",
+    "DOMAIN,stun.voip.blackberry.com,开启代理",
+    "DOMAIN,global.stun.twilio.com,开启代理",
+    "DOMAIN,stun.cloudflare.com,开启代理",
+    "GEOSITE,private,DIRECT",
+    "GEOIP,LAN,DIRECT,no-resolve",
+    "GEOSITE,CN,DIRECT",
+    "RULE-SET,direct,DIRECT",
+    "GEOIP,CN,DIRECT,no-resolve",
+    "AND,((NETWORK,UDP),(DST-PORT,3478),(GEOIP,CN)),DIRECT",
+    "AND,((NETWORK,UDP),(DST-PORT,3478)),开启代理",
+    "AND,((NETWORK,UDP),(DST-PORT,3479),(GEOIP,CN)),DIRECT",
+    "AND,((NETWORK,UDP),(DST-PORT,3479)),开启代理",
+    "AND,((NETWORK,UDP),(DST-PORT,19302),(GEOIP,CN)),DIRECT",
+    "AND,((NETWORK,UDP),(DST-PORT,19302)),开启代理",
+    "AND,((NETWORK,UDP),(DST-PORT,19305),(GEOIP,CN)),DIRECT",
+    "AND,((NETWORK,UDP),(DST-PORT,19305)),开启代理",
     "DOMAIN-SUFFIX,raw.githubusercontent.com,开启代理",
-    "RULE-SET,Baa_System,DIRECT,no-resolve",
     "RULE-SET,reject,广告拦截",
     "RULE-SET,Privacy,隐私保护",
     "RULE-SET,Baa_CN,关闭代理",
@@ -383,15 +450,11 @@ function main(config) {
     "RULE-SET,GFW,开启代理",
     "RULE-SET,telegramcidr,开启代理",
     "RULE-SET,cncidr,关闭代理,no-resolve",
-    "RULE-SET,direct,关闭代理,no-resolve",
-    "RULE-SET,tld-not-cn,关闭代理,no-resolve",
-    "GEOIP,LAN,关闭代理,no-resolve",
-    "GEOSITE,CN,关闭代理,no-resolve",
-    "GEOIP,CN,关闭代理",
     "RULE-SET,Baa_Final,番剧分流",
-    "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT",
+    "GEOIP,CN,DIRECT",
+    "RULE-SET,tld-not-cn,开启代理",
     "MATCH,黑白名单"
-  ];
+];
 
   config["rule-providers"] = ruleProviders;
   config["rules"] = rules;

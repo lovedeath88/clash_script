@@ -1,4 +1,8 @@
 local-server.js
 start.bat
-README.md
 node_modules/
+work/
+*.local.yaml
+*.local.json
+.env
+.env.*

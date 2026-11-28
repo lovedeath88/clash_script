@@ -1,0 +1,76 @@
+# Clash 订阅扩展脚本
+
+适用于使用 Mihomo 内核的 Clash Verge Rev。国内服务直连；Google、Antigravity、国外 DNS 检测和 WebRTC/STUN 请求统一跟随「开启代理」。
+
+## 使用
+
+在 Clash Verge Rev 当前订阅的扩展脚本中粘贴 `clash_script_x.js` 的内容并保存。脚本入口是 `main(config)`，直接执行 `node clash_script_x.js` 不会转换订阅。
+
+如果需要排除名称含「倍」「流量」「x」的地区节点，使用自动生成的 `clash_script_x0.js`。这个过滤按名称判断，可能同时排除名字恰好含 x 的普通节点。
+
+TUN 是否启用由客户端开关控制。脚本只配置严格路由及 UDP/TCP 53 端口的 DNS 接管，不强行打开 TUN。
+
+## 分流与选择
+
+| 流量 | 策略 |
+| --- | --- |
+| 微信、企业微信及其辅助进程 | 优先 DIRECT；程序内嵌网页同样直连 |
+| Google 登录、Google API、Antigravity | 开启代理，优先于通用国内域名规则 |
+| BrowserLeaks、IPCheck、已知国外 STUN | 开启代理 |
+| 局域网、国内域名及国内目的地址 | DIRECT |
+| 其他常见 STUN 端口 | 国内目标 DIRECT，国外目标开启代理 |
+| 其他 AI、游戏、影音服务 | 保留各自的原有策略组 |
+
+不再创建「Google服务」「DNS检测」「WebRTC代理」三个独立组。切换「开启代理」后，新建立的相关连接跟随新选择；现有长连接可能仍使用原出口，必要时关闭对应连接并重新访问。
+
+「开启代理」保留 DIRECT 选项。选择 DIRECT 就表示明确要求直连，Google 和上述国外服务也会随之直连。国外 WebRTC 需要所选节点支持 UDP；脚本不全局封禁 STUN 或 QUIC。
+
+四个轮转组按香港、美国、日本、新加坡连续排列，保留国旗和 🔁。轮转组的实际类型为 fallback：每 30 秒健康检查，优先选用顺序靠前的可用节点，并非定时更换 IP。Ai智能中也包含日本、新加坡轮转选项。
+
+DNS 默认使用通过「开启代理」连接的国际 DoH，国内域名和节点域名使用国内 DoH。国外 Google/检测/STUN 域名有明确的 DNS 例外，避免被通用地区规则误判。
+
+国内外分类依赖域名规则和 IP 数据库，可能有误判。账号关联地区、服务资格以及出口 IP 的地区归属由服务商决定；切换节点不等于修改 Google 账号地区。规则也无法修复节点运营商对目标网站的限制。
+
+## 目录
+
+| 路径 | 用途 |
+| --- | --- |
+| `clash_script_x.js` | 唯一手工维护的分流脚本 |
+| `clash_script_x0.js` | 生成的倍率过滤版，不手改 |
+| `dns.yaml` | 从主脚本生成的 DNS 配置参考 |
+| `Rules/` | 自定义 Baa 规则集，保留原下载地址 |
+| `icon/` | 图标，保留原下载地址 |
+| `worker/src/index.js` | Worker 的订阅拉取和响应逻辑 |
+| `worker/src/transform.generated.mjs` | 从主脚本生成的 Worker 转换逻辑 |
+| `scripts/` | 构建、编码检查、回归测试和规则同步检查 |
+| `archive/` | 原 Copy 副本和历史检查记录，仅供参考 |
+
+本地 `local-server.js` 和 `start.bat` 为个人辅助文件，不随仓库发布。订阅链接、节点密码、本机运行配置和客户端备份不应提交到 Git。
+
+## 修改与校验
+
+```sh
+npm install
+# 只修改 clash_script_x.js，然后生成其他入口
+npm run build
+npm run check:generated
+npm run check:encoding
+npm test
+```
+
+Worker 使用同一份转换规则，避免多份分流逻辑漂移：
+
+```sh
+cd worker
+npm install
+npm run dev
+# 在自己的 Cloudflare 环境配置 SUB_URL 后，按需执行 npm run deploy
+```
+
+## 规则来源
+
+- [anti-AD](https://github.com/privacy-protection-tools/anti-AD)
+- [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)
+- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)
+- [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR)
+- 本仓库 `Rules/Baa_*.yaml`

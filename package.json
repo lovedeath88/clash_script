@@ -1,6 +1,9 @@
 {
   "scripts": {
-    "check:encoding": "node ./scripts/check-encoding.mjs"
+    "build": "node ./scripts/build.mjs",
+    "check:generated": "node ./scripts/build.mjs --check",
+    "check:encoding": "node ./scripts/check-encoding.mjs",
+    "test": "node --test scripts/test-routing.cjs scripts/test-worker.mjs"
   },
   "dependencies": {
     "global-agent": "^4.1.3",
