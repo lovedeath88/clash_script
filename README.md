@@ -45,12 +45,11 @@ GPT 与 Google 的域名和进程规则分别集中在主脚本的 `gptRules`、
 | `dns.yaml` | 从主脚本生成的 DNS 配置参考 |
 | `Rules/` | 自定义 Baa 规则集，保留原下载地址 |
 | `icon/` | 图标，保留原下载地址 |
-| `worker/src/index.js` | Worker 的订阅拉取和响应逻辑 |
-| `worker/src/transform.generated.mjs` | 从主脚本生成的 Worker 转换逻辑 |
-| `scripts/` | 构建、编码检查、回归测试和规则同步检查 |
-| `archive/` | 原 Copy 副本和历史检查记录，仅供参考 |
+| `scripts/` | 扩展脚本生成、编码检查和分流回归测试 |
+| `.github/workflows/` | 自动校验扩展脚本、同步 AI 规则集 |
+| `package.json`、`package-lock.json` | 生成与校验工具的命令和依赖 |
 
-本地 `local-server.js` 和 `start.bat` 为个人辅助文件，不随仓库发布。订阅链接、节点密码、本机运行配置和客户端备份不应提交到 Git。
+项目仅维护 Clash Verge 扩展脚本及其规则、图标和校验工具。订阅链接、节点密码、本机运行配置和客户端备份不应提交到 Git。
 
 ## 修改与校验
 
@@ -61,15 +60,6 @@ npm run build
 npm run check:generated
 npm run check:encoding
 npm test
-```
-
-Worker 使用同一份转换规则，避免多份分流逻辑漂移：
-
-```sh
-cd worker
-npm install
-npm run dev
-# 在自己的 Cloudflare 环境配置 SUB_URL 后，按需执行 npm run deploy
 ```
 
 ## 规则来源
