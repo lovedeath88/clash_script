@@ -93,7 +93,7 @@ function main(config) {
   };
 
   config["proxy-groups"] = [
-    {"name": "GPT", "type": "select", "proxies": ["开启代理", "🇺🇸美国测速⚡", "🇺🇸美国手动", "🇯🇵日本手动", "🇯🇵日本轮转🔁", "🇸🇬新加坡轮转🔁", "Ai智能"], "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/Ai.png"},
+    {"name": "GPT", "type": "select", "proxies": ["开启代理", "🇺🇸美国测速⚡", "🇺🇸美国手动", "🇯🇵日本手动", "🇯🇵日本轮转🔁", "🇸🇬新加坡轮转🔁", "Ai智能"], "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/GPT.png"},
     {"name": "Google", "type": "select", "proxies": ["开启代理", "🇯🇵日本手动", "🇯🇵日本轮转🔁", "🇸🇬新加坡轮转🔁", "🇺🇸美国手动", "🇺🇸美国测速⚡"], "icon": "https://www.gstatic.com/images/branding/product/1x/googleg_48dp.png"},
     {
       ...groupBaseOption,
