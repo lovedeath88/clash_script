@@ -1,8 +1,7 @@
 # OpenAI / ChatGPT / Codex → GPT；独立维护
 # classical 规则只包含匹配条件；策略由扩展脚本的 RULE-SET 指定。
 payload:
-
-# > OpenAI / ChatGPT / Codex 域名与依赖服务
+  # > OpenAI / ChatGPT / Codex 域名与依赖服务
   - DOMAIN,cdn.openaimerge.com # OpenAI Merge CDN
   - DOMAIN,cdn.workos.com # WorkOS CDN
   - DOMAIN,forwarder.workos.com # WorkOS转发
@@ -36,11 +35,11 @@ payload:
   - DOMAIN-SUFFIX,openaicom.imgix.net # OpenAI图片处理
   - DOMAIN-SUFFIX,sora.com # OpenAI Sora视频
 
-# > OpenAI 后端通配域名
+  # > OpenAI 后端通配域名
   - DOMAIN-WILDCARD,chatgpt-api-*.*.azurefd.net
   - DOMAIN-WILDCARD,chatgpt-async-webps-prod-*.webpubsub.azure.com
   - DOMAIN-WILDCARD,openaicom*.azurefd.net
   - DOMAIN-WILDCARD,openaicom-api-*.*.windows.net
 
-# > Codex / ChatGPT 进程
+  # > Codex / ChatGPT 进程
   - PROCESS-NAME-REGEX,(?i)^(codex(?:-code-mode-host|-windows-sandbox-service|-computer-use-swift)?|chatgpt)\.exe$ # Codex 桌面端、CLI、扩展后端及专用辅助进程；不匹配通用 node.exe

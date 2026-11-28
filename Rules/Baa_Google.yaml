@@ -1,8 +1,7 @@
 # Google 专用 → Google；独立维护
 # classical 规则只包含匹配条件；策略由扩展脚本的 RULE-SET 指定。
 payload:
-
-# > Google / Gemini / Antigravity 域名与依赖服务
+  # > Google / Gemini / Antigravity 域名与依赖服务
   - DOMAIN,safebrowsing.googleapis-cn.com # Google安全浏览国内版
   - DOMAIN-KEYWORD,aistudio # Google AI Studio
   - DOMAIN-KEYWORD,alkalicore-pa.clients6.google.com # Google核心后端
@@ -47,5 +46,5 @@ payload:
   - DOMAIN-WILDCARD,lh*.google.com # LH Google通配
   - DOMAIN-WILDCARD,lh*.googleusercontent.com # LH Googleusercontent通配
 
-# > Antigravity 进程
+  # > Antigravity 进程
   - PROCESS-NAME-REGEX,(?i)^antigravity\.exe$

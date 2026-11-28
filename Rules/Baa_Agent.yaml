@@ -1,8 +1,7 @@
 # 其他 AI 与创作开发服务 → Ai智能；不包含 GPT、Google 和时间同步
 # classical 规则只包含匹配条件；策略由扩展脚本的 RULE-SET 指定。
 payload:
-
-# > Anthropic / Claude
+  # > Anthropic / Claude
   - DOMAIN,anthropic-com.ghost.io # Anthropic Ghost博客
   - DOMAIN,anthropic.com.cdn.cloudflare.net # Anthropic CF CDN
   - DOMAIN,browser-intake-us5-datadoghq.com # Datadog RUM US5
@@ -23,11 +22,11 @@ payload:
   - DOMAIN-SUFFIX,claudeusercontent.com # Claude用户内容
   - DOMAIN-WILDCARD,*-datadoghq.com
 
-# > Microsoft Copilot
+  # > Microsoft Copilot
   - DOMAIN-KEYWORD,copilot # Copilot
   - DOMAIN-KEYWORD,opilot.microsoft.com # Microsoft Copilot
 
-# > Bing 搜索
+  # > Bing 搜索
   - DOMAIN,api.msn.com # MSN API
   - DOMAIN,assets.msn.com # MSN资源
   - DOMAIN,gateway.bingviz.microsoft.net # Bing可视化网关
@@ -36,7 +35,7 @@ payload:
   - DOMAIN-SUFFIX,bing-shopping.microsoft-falcon.io # Bing购物
   - DOMAIN-SUFFIX,bing.com # Bing搜索
 
-# > GitHub Copilot
+  # > GitHub Copilot
   - DOMAIN,copilot-proxy.githubusercontent.com # Copilot代理
   - DOMAIN,portal.customtranslator.azure.us # Translator
   - DOMAIN-KEYWORD,api.github.com # GitHub API
@@ -61,7 +60,7 @@ payload:
   - DOMAIN-SUFFIX,stt.speech.azure.cn # Speech CN
   - DOMAIN-SUFFIX,stt.speech.azure.us # Speech US
 
-# > MSN / Office / Azure
+  # > MSN / Office / Azure
   - DOMAIN,in.appcenter.ms # App Center
   - DOMAIN-SUFFIX,api.microsoftapp.net # Microsoft App API
   - DOMAIN-SUFFIX,live.com # 微软Live
@@ -69,7 +68,7 @@ payload:
   - DOMAIN-SUFFIX,msftconnecttest.com # 微软连通性检测
   - DOMAIN-SUFFIX,sfx.ms # 微软SFX
 
-# > xAI
+  # > xAI
   - DOMAIN,api.hyperbolic.xyz # Hyperbolic API
   - DOMAIN,perplexity-ai.cloudflareaccess.com # Perplexity CF
   - DOMAIN,pplx-res.cloudinary.com # Perplexity Cloudinary
@@ -82,7 +81,7 @@ payload:
   - DOMAIN-SUFFIX,xai.chronosphere.io # xAI监控
   - IP-CIDR,17.253.4.125/32,no-resolve # xAI IP
 
-# > Twitter / X
+  # > Twitter / X
   - DOMAIN-KEYWORD,twitter # Twitter关键词
   - DOMAIN-SUFFIX,ads-twitter.com # Twitter广告
   - DOMAIN-SUFFIX,cms-twdigitalassets.com # Twitter数字资源CMS
@@ -116,7 +115,7 @@ payload:
   - IP-CIDR,209.237.192.0/19 # Twitter IP
   - IP-CIDR,69.195.160.0/19 # Twitter IP
 
-# > Apple Intelligence
+  # > Apple Intelligence
   - DOMAIN,apple-relay.apple.com # Apple中继服务
   - DOMAIN,apple-relay.cloudflare.com # Apple中继Cloudflare
   - DOMAIN-KEYWORD,apple-relay.apple.com # Apple中继
@@ -128,10 +127,10 @@ payload:
   - DOMAIN-SUFFIX,guzzoni.apple.com # Apple Siri/智能服务
   - DOMAIN-SUFFIX,smoot.apple.com # Apple AI服务端
 
-# > AI 搜索引擎
+  # > AI 搜索引擎
   - DOMAIN-SUFFIX,you.com # You.com AI搜索
 
-# > AI 聊天平台
+  # > AI 聊天平台
   - DOMAIN,imagine.meta.com # Meta Imagine
   - DOMAIN-SUFFIX,ai.meta.com # Meta AI域名
   - DOMAIN-SUFFIX,character.ai # AI角色扮演
@@ -140,7 +139,7 @@ payload:
   - DOMAIN-SUFFIX,meta.ai # Meta AI
   - DOMAIN-SUFFIX,poe.com # AI多模型聊天聚合平台
 
-# > 字节系 / Coze / CiciAI
+  # > 字节系 / Coze / CiciAI
   - DOMAIN-SUFFIX,appsflyersdk.com # AppFlyer SDK
   - DOMAIN-SUFFIX,bytedapm.com # 字节APM
   - DOMAIN-SUFFIX,byteintlapi.com # 字节国际API
@@ -155,7 +154,7 @@ payload:
   - DOMAIN-SUFFIX,ttwstatic.com # TTW静态
   - DOMAIN-SUFFIX,yhgfb-static.com # 字节静态资源
 
-# > 开源/平台模型
+  # > 开源/平台模型
   - DOMAIN-KEYWORD,cohere # Cohere
   - DOMAIN-KEYWORD,groq # Groq
   - DOMAIN-KEYWORD,hcompany # H Company
@@ -166,10 +165,10 @@ payload:
   - DOMAIN-SUFFIX,mistral.ai # Mistral AI（法国）
   - DOMAIN-SUFFIX,pi.ai # Pi AI
 
-# > 通用域名
+  # > 通用域名
   - DOMAIN-SUFFIX,ai.com # AI.com
 
-# > AI IDE
+  # > AI IDE
   - DOMAIN,devv.featurebase.app # Devv Featurebase
   - DOMAIN,trae-api-sg.mchost.guru # Trae API SG
   - DOMAIN-SUFFIX,arc.net # Arc浏览器
@@ -196,7 +195,7 @@ payload:
   - DOMAIN-SUFFIX,workos.com # Cursor认证(WorkOS)
   - DOMAIN-SUFFIX,zed.dev # Zed编辑器
 
-# > AI 代码助手
+  # > AI 代码助手
   - DOMAIN-SUFFIX,augmentcode.com # AugmentCode AI编程
   - DOMAIN-SUFFIX,codeium.com # Codeium AI编程
   - DOMAIN-SUFFIX,codeiumdata.com # Codeium数据
@@ -205,18 +204,18 @@ payload:
   - DOMAIN-SUFFIX,sider.ai # Sider AI助手
   - DOMAIN-SUFFIX,sourcegraph.com # Sourcegraph AI代码搜索
 
-# > AI 应用生成
+  # > AI 应用生成
   - DOMAIN-SUFFIX,bolt.new # AI全栈生成
   - DOMAIN-SUFFIX,lovable.dev # AI应用构建
   - DOMAIN-SUFFIX,v0.dev # Vercel AI代码生成
 
-# > 在线开发平台
+  # > 在线开发平台
   - DOMAIN-SUFFIX,codesandbox.io # CodeSandbox
   - DOMAIN-SUFFIX,gitpod.io # Gitpod在线IDE
   - DOMAIN-SUFFIX,phind.com # AI编程搜索
   - DOMAIN-SUFFIX,replit.com # 在线IDE
 
-# > 模型/数据集托管
+  # > 模型/数据集托管
   - DOMAIN-SUFFIX,civitai.com # Civitai模型社区
   - DOMAIN-SUFFIX,gradio.app # Gradio ML演示
   - DOMAIN-SUFFIX,hf.co # HuggingFace短域名
@@ -224,7 +223,7 @@ payload:
   - DOMAIN-SUFFIX,kaggle.com # Kaggle数据竞赛
   - DOMAIN-SUFFIX,replicate.com # Replicate模型托管
 
-# > AI 应用平台
+  # > AI 应用平台
   - DOMAIN-SUFFIX,banana.dev # AI推理平台
   - DOMAIN-SUFFIX,dify.ai # Dify AI平台
   - DOMAIN-SUFFIX,lmstudio.ai # LM Studio本地AI模型工具
@@ -232,7 +231,7 @@ payload:
   - DOMAIN-SUFFIX,modal.com # AI云平台
   - DOMAIN-SUFFIX,opera-api.com # Opera浏览器API
 
-# > 文生图
+  # > 文生图
   - DOMAIN-SUFFIX,canva.com # Canva
   - DOMAIN-SUFFIX,canva.dev # Canva Dev
   - DOMAIN-SUFFIX,canva.site # Canva Site
@@ -254,17 +253,17 @@ payload:
   - DOMAIN-SUFFIX,tensor.art # Tensor Art模型
   - DOMAIN-SUFFIX,zeetings.com # Zeetings
 
-# > 图像编辑/增强
+  # > 图像编辑/增强
   - DOMAIN-SUFFIX,clipdrop.co # Clipdrop AI编辑
   - DOMAIN-SUFFIX,magnific.ai # AI图像增强
   - DOMAIN-SUFFIX,photoroom.com # AI抠图/编辑
 
-# > ComfyUI 工作流
+  # > ComfyUI 工作流
   - DOMAIN-SUFFIX,cloud.comfy.org # ComfyUI云平台
   - DOMAIN-SUFFIX,comfy.icu # ComfyUI云端
   - DOMAIN-SUFFIX,supagruen.github.io # 艺术家风格训练
 
-# > 文生视频/编辑
+  # > 文生视频/编辑
   - DOMAIN-SUFFIX,descript.com # AI视频/音频编辑
   - DOMAIN-SUFFIX,haiper.ai # AI视频生成
   - DOMAIN-SUFFIX,invideo.io # AI视频生成
@@ -274,11 +273,11 @@ payload:
   - DOMAIN-SUFFIX,veed.io # Veed在线视频编辑
   - DOMAIN-SUFFIX,vidnoz.com # Vidnoz AI视频
 
-# > 数字人/虚拟主播
+  # > 数字人/虚拟主播
   - DOMAIN-SUFFIX,heygen.com # HeyGen数字人
   - DOMAIN-SUFFIX,synthesia.io # Synthesia数字人
 
-# > AI 音乐生成
+  # > AI 音乐生成
   - DOMAIN-SUFFIX,boomy.com # AI音乐制作
   - DOMAIN-SUFFIX,mubert.com # Mubert AI音乐
   - DOMAIN-SUFFIX,musicfy.live # Musicfy AI音乐
@@ -287,11 +286,11 @@ payload:
   - DOMAIN-SUFFIX,suno.ai # Suno AI音乐
   - DOMAIN-SUFFIX,udio.com # Udio AI音乐
 
-# > 语音/音频工具
+  # > 语音/音频工具
   - DOMAIN-SUFFIX,elevenlabs.io # ElevenLabs语音克隆
   - DOMAIN-SUFFIX,voicemod.net # Voicemod变声器
 
-# > AI 写作
+  # > AI 写作
   - DOMAIN-SUFFIX,copy.ai # Copy AI营销文案
   - DOMAIN-SUFFIX,grammarly.com # Grammarly写作助手
   - DOMAIN-SUFFIX,jasper.ai # Jasper AI写作
@@ -299,10 +298,10 @@ payload:
   - DOMAIN-SUFFIX,rytr.me # Rytr AI写作
   - DOMAIN-SUFFIX,writesonic.com # Writesonic AI写作
 
-# > 翻译
+  # > 翻译
   - DOMAIN-SUFFIX,deepl.com # DeepL翻译
 
-# > 笔记/会议
+  # > 笔记/会议
   - DOMAIN-SUFFIX,fireflies.ai # AI会议笔记
   - DOMAIN-SUFFIX,mem.ai # AI笔记
   - DOMAIN-SUFFIX,notion.ai # Notion AI
@@ -310,12 +309,12 @@ payload:
   - DOMAIN-SUFFIX,otter.ai # AI会议转录
   - DOMAIN-SUFFIX,taskade.com # AI协作
 
-# > AI 演示
+  # > AI 演示
   - DOMAIN-SUFFIX,beautiful.ai # Beautiful.ai演示
   - DOMAIN-SUFFIX,gamma.app # Gamma AI演示
   - DOMAIN-SUFFIX,tome.app # Tome AI演示
 
-# > 学术搜索引擎
+  # > 学术搜索引擎
   - DOMAIN-SUFFIX,aiva.ai # Aiva AI音乐
   - DOMAIN-SUFFIX,anyword.com # Anyword AI文案
   - DOMAIN-SUFFIX,avoma.com # Avoma AI会议
@@ -349,7 +348,7 @@ payload:
   - DOMAIN-SUFFIX,wordtune.com # Wordtune AI写作
   - DOMAIN-SUFFIX,writer.com # Writer AI
 
-# > 设计社区/作品集
+  # > 设计社区/作品集
   - DOMAIN-SUFFIX,artstation.com # CG/概念艺术作品集平台
   - DOMAIN-SUFFIX,behance.net # Adobe创意作品集社区
   - DOMAIN-SUFFIX,dribbble.com # UI/UX设计师作品集社区
@@ -357,13 +356,13 @@ payload:
   - DOMAIN-SUFFIX,pinterest.com # 视觉灵感/图库收藏平台
   - DOMAIN-SUFFIX,pixiv.net # ACG插画/二次元作品社区
 
-# > 3D/CG 软件工具
+  # > 3D/CG 软件工具
   - DOMAIN-SUFFIX,blender.org # Blender开源3D创作套件
   - DOMAIN-SUFFIX,maxon.net # Cinema 4D(C4D)开发公司
   - DOMAIN-SUFFIX,otoy.com # Octane Render渲染引擎
   - DOMAIN-SUFFIX,sidefx.com # Houdini 3D特效软件
 
-# > 付费素材库
+  # > 付费素材库
   - DOMAIN-SUFFIX,123rf.com # 付费图库/音效/视频素材
   - DOMAIN-SUFFIX,depositphotos.com # 付费图库/矢量/视频素材
   - DOMAIN-SUFFIX,dreamstime.com # 付费图库/投稿人社区
@@ -372,13 +371,13 @@ payload:
   - DOMAIN-SUFFIX,stock.adobe.com # Adobe旗下付费素材库
   - DOMAIN-SUFFIX,vectorstock.com # 矢量图素材库
 
-# > 免版税素材库
+  # > 免版税素材库
   - DOMAIN-SUFFIX,picjumbo.com # 免版税图片素材
   - DOMAIN-SUFFIX,pixabay.com # 免版税图片/视频/矢量/音效
   - DOMAIN-SUFFIX,pixelsquid.com # 免版税3D模型旋转素材
   - DOMAIN-SUFFIX,stocksnap.io # 免版税高分辨率图库
 
-# > 监控/分析
+  # > 监控/分析
   - DOMAIN-KEYWORD,api.statsig.com # Statsig实验API
   - DOMAIN-KEYWORD,browser-intake-datadoghq.com # Datadog监控
   - DOMAIN-KEYWORD,o33249.ingest.sentry.io # Sentry错误采集
@@ -388,7 +387,7 @@ payload:
   - DOMAIN-SUFFIX,sentry.io # Sentry错误监控
   - DOMAIN-SUFFIX,statsigapi.net # Statsig实验API
 
-# > CDN/安全/验证
+  # > CDN/安全/验证
   - DOMAIN,static.cloudflareinsights.com # Cloudflare Insights
   - DOMAIN-KEYWORD,gateway.ai.cloudflare.com # Cloudflare AI网关
   - DOMAIN-KEYWORD,static.cloudflareinsights.com # Cloudflare Insights
@@ -397,11 +396,11 @@ payload:
   - DOMAIN-SUFFIX,hcaptcha.com # hCaptcha验证
   - DOMAIN-SUFFIX,recaptcha.net # reCAPTCHA验证
 
-# > 认证/支付
+  # > 认证/支付
   - DOMAIN-SUFFIX,auth0.com # Auth0身份认证
   - DOMAIN-SUFFIX,stripe.com # Stripe支付
 
-# > 基础设施服务
+  # > 基础设施服务
   - DOMAIN-SUFFIX,algolia.net # Algolia搜索
   - DOMAIN-SUFFIX,azureedge.net # Azure Edge CDN
   - DOMAIN-SUFFIX,azurefd.net # Azure Front Door
@@ -436,10 +435,10 @@ payload:
   - IP-CIDR6,2607:6bc0::/32,no-resolve # Anthropic IPv6
   - IP-CIDR6,2a03:8600::cc/128,no-resolve # AI服务IPv6
 
-# > 开发工具与浏览器
+  # > 开发工具与浏览器
   - DOMAIN-SUFFIX,strawberrybucket.xyz
 
-# > 其他服务补充
+  # > 其他服务补充
   - DOMAIN,ppl-ai-file-upload.s3.amazonaws.com
   - DOMAIN-SUFFIX,apple-dns.net
   - DOMAIN-SUFFIX,thebrowser.company

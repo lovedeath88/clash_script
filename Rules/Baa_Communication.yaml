@@ -1,0 +1,10 @@
+# 国内通信进程 → DIRECT；优先于国外服务规则
+# 仅包含匹配条件；策略与优先级由扩展脚本指定。
+payload:
+  - PROCESS-NAME,Weixin.exe
+  - PROCESS-NAME,WeChat.exe
+  - PROCESS-NAME,WeChatAppEx.exe
+  - PROCESS-NAME,WXWork.exe
+  - PROCESS-NAME,WXWorkWeb.exe
+  - PROCESS-NAME,WeCom.exe
+  - PROCESS-NAME,wecom-agent.exe

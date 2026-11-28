@@ -18,15 +18,15 @@ TUN 是否启用由客户端开关控制。脚本仅配置严格路由及 UDP/TC
 
 ## 分流与选择
 
-| 流量 | 策略 |
-| --- | --- |
-| 微信、企业微信及其辅助进程 | 优先 DIRECT；程序内嵌网页同样直连 |
-| ChatGPT、OpenAI、Codex、ChatGPT 桌面客户端 | GPT，优先于通用 AI 和国内规则 |
-| Google 登录、Google API、Gemini、Antigravity | Google，优先于通用 AI 和国内规则 |
-| BrowserLeaks、IPCheck、已知国外 STUN | 开启代理 |
-| 局域网、国内域名及国内目的地址 | DIRECT |
-| 其他常见 STUN 端口 | 国内目标 DIRECT，国外目标开启代理 |
-| 其他 AI、游戏、影音服务 | 保留 Ai智能和各自的原有策略组 |
+| 流量                                         | 策略                              |
+| -------------------------------------------- | --------------------------------- |
+| 微信、企业微信及其辅助进程                   | 优先 DIRECT；程序内嵌网页同样直连 |
+| ChatGPT、OpenAI、Codex、ChatGPT 桌面客户端   | GPT，优先于通用 AI 和国内规则     |
+| Google 登录、Google API、Gemini、Antigravity | Google，优先于通用 AI 和国内规则  |
+| BrowserLeaks、IPCheck、已知国外 STUN         | 开启代理                          |
+| 局域网、国内域名及国内目的地址               | DIRECT                            |
+| 其他常见 STUN 端口                           | 国内目标 DIRECT，国外目标开启代理 |
+| 其他 AI、游戏、影音服务                      | 保留 Ai智能和各自的原有策略组     |
 
 代理页顶部为 GPT、Google 两个组。两组可分别选择地区，也可选择「开启代理」来继承通用出口。不再创建「Google服务」「DNS检测」「WebRTC代理」三个旧组。切换后新连接使用新选择，现有长连接可能仍使用原出口，必要时关闭对应连接并重新访问。
 
@@ -46,31 +46,37 @@ GPT 包括 OpenAI、ChatGPT、Codex 的登录、API、资源和后端域名，�
 
 ## 目录
 
-| 路径 | 用途 |
-| --- | --- |
-| `clash_script_x.js` | 标准订阅扩展脚本 |
-| `clash_script_x0.js` | 排除倍率标记节点的扩展脚本 |
-| `Rules/` | 自定义 Baa 规则集，保留原下载地址 |
-| `icon/` | 图标，保留原下载地址 |
-| `.github/workflows/sync-rules.yml` | 自动检查规则更新并创建审核 PR |
+| 路径                               | 用途                              |
+| ---------------------------------- | --------------------------------- |
+| `clash_script_x.js`                | 标准订阅扩展脚本                  |
+| `clash_script_x0.js`               | 排除倍率标记节点的扩展脚本        |
+| `Rules/`                           | 自定义 Baa 规则集，保留原下载地址 |
+| `icon/`                            | 图标，保留原下载地址              |
+| `.github/workflows/sync-rules.yml` | 自动检查规则更新并创建审核 PR     |
 
 项目仅保留扩展脚本、关联规则、图标和使用说明。订阅链接、节点密码、本机运行配置和客户端备份不应提交到 Git。
 
 ## 规则文件归属
 
-| 文件 | 内容 | 扩展脚本指定的策略 |
-| --- | --- | --- |
-| `Rules/Baa_GPT.yaml` | OpenAI、ChatGPT、Codex 及依赖服务 | GPT |
-| `Rules/Baa_Google.yaml` | Google、Gemini、Antigravity 及依赖服务 | Google |
-| `Rules/Baa_Agent.yaml` | 其他 AI、创作与开发服务 | Ai智能 |
-| `Rules/Baa_CN.yaml` | 自定义国内域名、应用及直连例外 | 关闭代理，默认 DIRECT |
-| `Rules/Baa_USA.yaml` | 通用国外网站、基础设施和工具；名称不限制美国节点 | 开启代理 |
-| `Rules/Baa_System.yaml` | 本机、局域网和时间同步 | DIRECT |
-| `Rules/Baa_Final.yaml` | 番剧补充域名 | 番剧分流 |
+| 文件                           | 内容                                             | 扩展脚本指定的策略                |
+| ------------------------------ | ------------------------------------------------ | --------------------------------- |
+| `Rules/Baa_GPT.yaml`           | OpenAI、ChatGPT、Codex 及依赖服务                | GPT                               |
+| `Rules/Baa_Google.yaml`        | Google、Gemini、Antigravity 及依赖服务           | Google                            |
+| `Rules/Baa_Agent.yaml`         | 其他 AI、创作与开发服务                          | Ai智能                            |
+| `Rules/Baa_CN.yaml`            | 自定义国内域名、应用及直连例外                   | 关闭代理，默认 DIRECT             |
+| `Rules/Baa_USA.yaml`           | 通用国外网站、基础设施和工具；名称不限制美国节点 | 开启代理                          |
+| `Rules/Baa_System.yaml`        | 本机、局域网和时间同步                           | DIRECT                            |
+| `Rules/Baa_Communication.yaml` | 微信、企业微信等国内通信进程                     | DIRECT                            |
+| `Rules/Baa_WebRTC.yaml`        | 已知国外 STUN 服务的精确域名                     | 开启代理，优先于 Google           |
+| `Rules/Baa_Detection.yaml`     | BrowserLeaks、IPCheck 等检测域名                 | 开启代理                          |
+| `Rules/Baa_STUN.yaml`          | 常见 UDP STUN 端口的匹配条件                     | 国内目的地址 DIRECT，其他开启代理 |
+| `Rules/Baa_Final.yaml`         | 番剧补充域名                                     | 番剧分流                          |
 
 规则文件只写匹配条件，不在条目末尾混写 `DIRECT`、`REJECT`；处理动作统一由脚本的 `RULE-SET` 决定。同文件内已去重，并移除已被同组域名后缀覆盖的精确域名和子域名。跨文件的重复项按既有优先级保留一份。旧文件名保持兼容，历史同步记录改为按服务分类。
 
 路由优先级为：本机与系统直连 → 微信等进程直连 → 已知国外 STUN → GPT / Google → 检测网站 → 国内地区与目的 IP → 一般 UDP STUN 分流 → 广告、隐私和自定义服务规则 → 通用代理与最终选择。时间同步不再混入 AI 代理，系统规则不包含全局 STUN 拦截。
+
+脚本主规则列表从 54 项缩减为 31 项。微信进程、国外 STUN、检测网站和 UDP STUN 端口分别放入远程规则集，保留各自原有优先级；DNS 对国外 STUN、检测网站、GPT、Google 直接引用同名规则集，域名无需在脚本中重复列出。新增的是规则文件，不增加策略组。用于不同上游分类的国内/国外公共规则继续保留，避免因删除来源而改变现有覆盖范围。
 
 国内文件原有 Adobe 条目归入“自定义直连”，按该规则集的直连策略处理；历史注释和条目里混写的 `REJECT` 已清理，本次不新增 Adobe 拦截。
 

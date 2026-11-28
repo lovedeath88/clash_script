@@ -1,8 +1,7 @@
 # 局域网与时间同步 → DIRECT；不拦截 STUN
 # classical 规则只包含匹配条件；策略由扩展脚本的 RULE-SET 指定。
 payload:
-
-# > 时间同步（直连）
+  # > 时间同步（直连）
   - DOMAIN,ntp-b.nist.gov
   - DOMAIN,ntp-c.colorado.edu
   - DOMAIN,ntp-d.nist.gov
@@ -71,7 +70,7 @@ payload:
   - DOMAIN-SUFFIX,ntp3.jst.mfeed.ad.jp
   - DOMAIN-SUFFIX,ntp3.v6.mfeed.ad.jp
 
-# > 局域网与本机
+  # > 局域网与本机
   - DOMAIN-SUFFIX,local
   - IP-CIDR,10.0.0.0/8,no-resolve
   - IP-CIDR,100.64.0.0/10,no-resolve

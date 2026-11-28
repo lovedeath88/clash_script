@@ -1,0 +1,7 @@
+# 常见 UDP STUN 端口；国内目的地址直连，其余跟随开启代理
+# 仅包含匹配条件；策略与优先级由扩展脚本指定。
+payload:
+  - AND,((NETWORK,UDP),(DST-PORT,3478))
+  - AND,((NETWORK,UDP),(DST-PORT,3479))
+  - AND,((NETWORK,UDP),(DST-PORT,19302))
+  - AND,((NETWORK,UDP),(DST-PORT,19305))
