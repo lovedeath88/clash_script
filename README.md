@@ -2,7 +2,39 @@
 
 适用于使用 Mihomo 内核的 Clash Verge Rev。GPT、Google 分组独立选择节点；国内服务直连；国外检测和 WebRTC/STUN 请求跟随「开启代理」。
 
-## 使用
+## 推荐：直接订阅远程配置
+
+在 Clash Verge Rev 的“订阅”页面导入：
+
+```text
+https://raw.githubusercontent.com/lovedeath88/clash_script/main/config.yaml
+```
+
+开启该订阅的自动更新。代理组、DNS、TUN 接管参数和分流顺序由远程 `config.yaml` 提供；`Rules/` 下的规则集由内核按 URL 自动更新，图标也直接从仓库加载。更新这些内容无需重新粘贴完整扩展脚本。
+
+机场链接只在这份订阅的“订阅扩展脚本”里绑定一次，不上传仓库：
+
+```js
+function main(config) {
+  config["proxy-providers"] = {
+    ...(config["proxy-providers"] || {}),
+    "机场订阅": {
+      type: "http",
+      url: "在这里填写自己的 Clash/Mihomo 机场订阅链接",
+      path: "./proxies/airport.yaml",
+      interval: 3600,
+      "health-check": {enable: true, url: "https://www.gstatic.com/generate_204", interval: 180, lazy: true}
+    }
+  };
+  return config;
+}
+```
+
+这是客户端内的一次性绑定，无需手工创建本地文件。机场节点每小时更新，地区分组会自动收集并筛选这些节点。个人添加的备用节点可继续放在该订阅的“编辑节点”中。导入公开配置本身不提供机场节点，绑定后再启用。
+
+Clash Verge Rev 2.5.10 的扩展脚本不能联网拉取、执行远程 JS；本方案订阅的是客户端原生支持的远程 YAML。软件会自动维护配置、规则和节点缓存，使用者无需手工保存或同步这些文件。
+
+## 兼容：继续使用扩展脚本
 
 在 Clash Verge Rev 当前订阅的扩展脚本中粘贴 `clash_script_x.js` 的内容并保存。脚本入口是 `main(config)`，直接执行 `node clash_script_x.js` 不会转换订阅。
 
@@ -42,13 +74,14 @@ GPT 包括 OpenAI、ChatGPT、Codex 的登录、API、资源和后端域名，�
 
 | 路径 | 用途 |
 | --- | --- |
-| `clash_script_x.js` | 标准扩展脚本 |
-| `clash_script_x0.js` | 排除倍率标记节点的扩展脚本 |
+| `config.yaml` | 推荐入口：可直接导入的远程配置订阅 |
+| `clash_script_x.js` | 兼容入口：标准扩展脚本，需要粘贴内容 |
+| `clash_script_x0.js` | 兼容入口：排除倍率标记节点的扩展脚本，需要粘贴内容 |
 | `Rules/` | 自定义 Baa 规则集，保留原下载地址 |
 | `icon/` | 图标，保留原下载地址 |
 | `.github/workflows/sync-rules.yml` | 自动检查规则更新并创建审核 PR |
 
-项目仅保留 Clash Verge 扩展脚本、关联规则、图标和使用说明。订阅链接、节点密码、本机运行配置和客户端备份不应提交到 Git。
+项目仅保留远程配置、兼容扩展脚本、关联规则、图标和使用说明。订阅链接、节点密码、本机运行配置和客户端备份不应提交到 Git。
 
 ## 规则文件归属
 
