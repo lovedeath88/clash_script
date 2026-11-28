@@ -1,10 +1,7 @@
-# 国内通信进程 → DIRECT；优先于国外服务规则
-# 仅包含匹配条件；策略与优先级由扩展脚本指定。
+# 用途：国内通信服务的域名；不按微信或浏览器整个进程放行。
+# 出口：DIRECT；其他目标仍按 GPT、Google、目的 IP 和通用规则处理。
+# 维护：仅写匹配条件；策略及优先级在扩展脚本中定义。
 payload:
-  - PROCESS-NAME,Weixin.exe
-  - PROCESS-NAME,WeChat.exe
-  - PROCESS-NAME,WeChatAppEx.exe
-  - PROCESS-NAME,WXWork.exe
-  - PROCESS-NAME,WXWorkWeb.exe
-  - PROCESS-NAME,WeCom.exe
-  - PROCESS-NAME,wecom-agent.exe
+  - DOMAIN-SUFFIX,qq.com
+  - DOMAIN-SUFFIX,wechat.com
+  - DOMAIN-SUFFIX,weixinbridge.com

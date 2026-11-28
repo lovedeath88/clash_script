@@ -1,152 +1,149 @@
-# 通用国外服务 → 开启代理
-# classical 规则只包含匹配条件；策略由扩展脚本的 RULE-SET 指定。
+# 用途：通用国外服务；文件名不表示固定使用美国节点。
+# 出口：“开启代理”组当前的选择。
+# 维护：仅写匹配条件；策略及优先级在扩展脚本中定义。
 payload:
   # > DNS服务
-  - DOMAIN-KEYWORD,stun # STUN协议
-  - DOMAIN-SUFFIX,cloudflare-dns.com # Cloudflare DNS
-  - DOMAIN-SUFFIX,dns.google # Google DNS
-  - DOMAIN-SUFFIX,dns.nextdns.io # NextDNS
-  - DOMAIN-SUFFIX,dns.quad9.net # Quad9 DNS
-  - DOMAIN-SUFFIX,doh.dns.sb # DNS.SB
-  - DOMAIN-SUFFIX,stun.l.google.com # Google STUN
+  - DOMAIN-SUFFIX,cloudflare-dns.com
+  - DOMAIN-SUFFIX,dns.google
+  - DOMAIN-SUFFIX,dns.nextdns.io
+  - DOMAIN-SUFFIX,dns.quad9.net
+  - DOMAIN-SUFFIX,doh.dns.sb
 
   # > 番剧种子
-  - DOMAIN-SUFFIX,bangumi.moe # 萌番组
-  - DOMAIN-SUFFIX,comicat.org # 漫猫动漫
-  - DOMAIN-SUFFIX,kisssub.org # 爱恋动漫
-  - DOMAIN-SUFFIX,mikanani.me # 蜜柑计划
-  - DOMAIN-SUFFIX,share.dmhy.org # 动漫花园
+  - DOMAIN-SUFFIX,bangumi.moe
+  - DOMAIN-SUFFIX,comicat.org
+  - DOMAIN-SUFFIX,kisssub.org
+  - DOMAIN-SUFFIX,mikanani.me
+  - DOMAIN-SUFFIX,share.dmhy.org
 
   # > 国外游戏
-  - DOMAIN-SUFFIX,anno1800.modhub.io # 纪元1800
-  - DOMAIN-SUFFIX,dontstarvetogether.com # 饥荒
-  - DOMAIN-SUFFIX,klei.com # 科雷游戏
-  - DOMAIN-SUFFIX,kleientertainment.com # 科雷娱乐
-  - PROCESS-NAME,Anno1800.exe # 纪元1800
+  - DOMAIN-SUFFIX,anno1800.modhub.io
+  - DOMAIN-SUFFIX,dontstarvetogether.com
+  - DOMAIN-SUFFIX,klei.com
+  - DOMAIN-SUFFIX,kleientertainment.com
+  - PROCESS-NAME,Anno1800.exe
 
   # > 直播平台
-  - DOMAIN-SUFFIX,ext-twitch.tv # Twitch扩展
-  - DOMAIN-SUFFIX,jtvnw.net # Twitch视频CDN备用
-  - DOMAIN-SUFFIX,ttvnw.net # Twitch视频CDN
-  - DOMAIN-SUFFIX,twitch.tv # Twitch直播
-  - DOMAIN-SUFFIX,twitchcdn.net # Twitch CDN
-  - DOMAIN-SUFFIX,twitchsvc.net # Twitch服务
+  - DOMAIN-SUFFIX,ext-twitch.tv
+  - DOMAIN-SUFFIX,jtvnw.net
+  - DOMAIN-SUFFIX,ttvnw.net
+  - DOMAIN-SUFFIX,twitch.tv
+  - DOMAIN-SUFFIX,twitchcdn.net
+  - DOMAIN-SUFFIX,twitchsvc.net
 
   # > 品牌API平台
-  - DOMAIN-SUFFIX,flowith.io # flowith
-  - DOMAIN-SUFFIX,genspark.ai # genspark
-  - DOMAIN-SUFFIX,lovart.ai # lovart
-  - DOMAIN-SUFFIX,tapnow.ai # tapnow
-  - DOMAIN-SUFFIX,vectary.com # vectary画图
+  - DOMAIN-SUFFIX,flowith.io
+  - DOMAIN-SUFFIX,genspark.ai
+  - DOMAIN-SUFFIX,lovart.ai
+  - DOMAIN-SUFFIX,tapnow.ai
+  - DOMAIN-SUFFIX,vectary.com
 
   # > 中转API平台
-  - DOMAIN-SUFFIX,comfly.org # comfly
-  - DOMAIN-SUFFIX,t8star.org # 贞贞
+  - DOMAIN-SUFFIX,comfly.org
+  - DOMAIN-SUFFIX,t8star.org
 
   # > 容器镜像仓库
-  - DOMAIN-SUFFIX,docker.com # Docker容器平台
-  - DOMAIN-SUFFIX,docker.io # Docker镜像仓库
-  - DOMAIN-SUFFIX,gcr.io # Google容器镜像仓库
-  - DOMAIN-SUFFIX,ghcr.io # GitHub容器镜像仓库
-  - DOMAIN-SUFFIX,mcr.microsoft.com # 微软容器镜像仓库
-  - DOMAIN-SUFFIX,quay.io # Red Hat容器镜像仓库
+  - DOMAIN-SUFFIX,docker.com
+  - DOMAIN-SUFFIX,docker.io
+  - DOMAIN-SUFFIX,gcr.io
+  - DOMAIN-SUFFIX,ghcr.io
+  - DOMAIN-SUFFIX,mcr.microsoft.com
+  - DOMAIN-SUFFIX,quay.io
 
   # > 开源/中间件
-  - DOMAIN-SUFFIX,apache.org # Apache软件基金会
-  - DOMAIN-SUFFIX,elastic.co # Elasticsearch
-  - DOMAIN-SUFFIX,elastic.com # Elasticsearch备用域名
-  - DOMAIN-SUFFIX,redhat.com # Red Hat
-  - DOMAIN-SUFFIX,sonatype.org # Sonatype
+  - DOMAIN-SUFFIX,apache.org
+  - DOMAIN-SUFFIX,elastic.co
+  - DOMAIN-SUFFIX,elastic.com
+  - DOMAIN-SUFFIX,redhat.com
+  - DOMAIN-SUFFIX,sonatype.org
 
   # > 开发者技术社区
-  - DOMAIN-SUFFIX,medium.com # Medium技术博客
-  - DOMAIN-SUFFIX,stackoverflow.com # Stack Overflow技术问答
+  - DOMAIN-SUFFIX,medium.com
+  - DOMAIN-SUFFIX,stackoverflow.com
 
   # > Java 生态
-  - DOMAIN-SUFFIX,jitpack.io # JitPack依赖仓库
-  - DOMAIN-SUFFIX,maven.org # Maven构建工具
-  - DOMAIN-SUFFIX,mvnrepository.com # Maven仓库
-  - DOMAIN-SUFFIX,spring.io # Spring框架
-  - DOMAIN-SUFFIX,spring.net # Spring框架.NET版
+  - DOMAIN-SUFFIX,jitpack.io
+  - DOMAIN-SUFFIX,maven.org
+  - DOMAIN-SUFFIX,mvnrepository.com
+  - DOMAIN-SUFFIX,spring.io
+  - DOMAIN-SUFFIX,spring.net
 
   # > 代码托管平台
-  - DOMAIN-SUFFIX,git.io # GitHub短链接
-  - DOMAIN-SUFFIX,gitbooks.io # GitBook文档平台
-  - DOMAIN-SUFFIX,githack.com # GitHub黑客松平台
-  - DOMAIN-SUFFIX,github.blog # GitHub官方博客
-  - DOMAIN-SUFFIX,github.io # GitHub Pages
-  - DOMAIN-SUFFIX,githubassets.com # GitHub资源文件
-  - DOMAIN-SUFFIX,githubusercontent.com # GitHub用户内容
-  - DOMAIN-SUFFIX,gitlab.com # GitLab代码托管
-  - DOMAIN-SUFFIX,gitlab.io # GitLab Pages
-  - DOMAIN-SUFFIX,jsdelivr.com # 开源CDN加速服务
-  - DOMAIN-SUFFIX,rawgit.com # GitHub原始文件CDN加速
-  - DOMAIN-SUFFIX,rawgithub.com # GitHub原始文件CDN加速
+  - DOMAIN-SUFFIX,git.io
+  - DOMAIN-SUFFIX,gitbooks.io
+  - DOMAIN-SUFFIX,githack.com
+  - DOMAIN-SUFFIX,github.blog
+  - DOMAIN-SUFFIX,github.io
+  - DOMAIN-SUFFIX,githubassets.com
+  - DOMAIN-SUFFIX,githubusercontent.com
+  - DOMAIN-SUFFIX,gitlab.com
+  - DOMAIN-SUFFIX,gitlab.io
+  - DOMAIN-SUFFIX,jsdelivr.com
+  - DOMAIN-SUFFIX,rawgit.com
+  - DOMAIN-SUFFIX,rawgithub.com
 
   # > Python 生态
-  - DOMAIN-SUFFIX,files.pythonhosted.org # Python包托管
-
-  # > 开发者进程
-  - PROCESS-NAME,Code.exe # VS Code
-  - PROCESS-NAME,git-bash.exe # Git Bash
-  - PROCESS-NAME,git-cmd.exe # Git CMD
-  - PROCESS-NAME,git-gui.exe # Git GUI
-  - PROCESS-NAME,python.exe # Python
+  - DOMAIN-SUFFIX,files.pythonhosted.org
 
   # > Adobe 服务（子域名补充）
-  - DOMAIN,clio-assets.adobe.com # Adobe Clio资源
-  - DOMAIN,dc-genai-access-provisioning-api.adobe.io # Adobe GenAI API
-  - DOMAIN,dc-genai-content-platform.adobe.io # Adobe GenAI内容
-  - DOMAIN,dc-genai-persistence.adobe.io # Adobe GenAI持久化
-  - DOMAIN,firefly-ai.adobe.io # Adobe Firefly AI
-  - DOMAIN,firefly-cliov2.adobe.com # Adobe Firefly Clio
-  - DOMAIN,firefly-ps.adobe.io # Adobe Firefly PS
-  - DOMAIN,firefly.adobe.com # Adobe Firefly
-  - DOMAIN,mds-cdn.infra.adobesensei.io # Adobe Sensei CDN
-  - DOMAIN,pre-signed-firefly-prod.s3-accelerate.amazonaws.com # Firefly S3加速
-  - DOMAIN,pre-signed-firefly-prod.s3.amazonaws.com # Firefly S3
-  - DOMAIN,senseimds.adobe.io # Adobe Sensei MDS
+  - DOMAIN,clio-assets.adobe.com
+  - DOMAIN,dc-genai-access-provisioning-api.adobe.io
+  - DOMAIN,dc-genai-content-platform.adobe.io
+  - DOMAIN,dc-genai-persistence.adobe.io
+  - DOMAIN,firefly-ai.adobe.io
+  - DOMAIN,firefly-cliov2.adobe.com
+  - DOMAIN,firefly-ps.adobe.io
+  - DOMAIN,firefly.adobe.com
+  - DOMAIN,mds-cdn.infra.adobesensei.io
+  - DOMAIN,pre-signed-firefly-prod.s3-accelerate.amazonaws.com
+  - DOMAIN,pre-signed-firefly-prod.s3.amazonaws.com
+  - DOMAIN,senseimds.adobe.io
 
   # > 基础设施 / CDN / 支付
-  - DOMAIN,challenges.cloudflare.com # Cloudflare验证挑战
-  - DOMAIN,host.livekit.cloud # LiveKit主机
-  - DOMAIN,js.stripe.com # Stripe JS
-  - DOMAIN,turn.livekit.cloud # LiveKit TURN
-  - DOMAIN-SUFFIX,arkoselabs.com # Arkose安全验证
-  - DOMAIN-SUFFIX,cp2.cloudflare.com # Cloudflare CP2
+  - DOMAIN,challenges.cloudflare.com
+  - DOMAIN,host.livekit.cloud
+  - DOMAIN,js.stripe.com
+  - DOMAIN,turn.livekit.cloud
+  - DOMAIN-SUFFIX,arkoselabs.com
+  - DOMAIN-SUFFIX,cp2.cloudflare.com
   - DOMAIN-SUFFIX,gateway.ai.cloudflare.com
-  - DOMAIN-SUFFIX,stripe.network # Stripe网络
-  - DOMAIN-SUFFIX,stripecdn.com # Stripe CDN
+  - DOMAIN-SUFFIX,stripe.network
+  - DOMAIN-SUFFIX,stripecdn.com
 
   # > 数据分析 / 监控 / 实验平台
-  - DOMAIN-SUFFIX,ct.sendgrid.net # SendGrid邮件
-  - DOMAIN-SUFFIX,featureassets.org # Feature Assets
-  - DOMAIN-SUFFIX,honeycomb.io # Honeycomb监控
-  - DOMAIN-SUFFIX,prodregistryv2.org # ProdRegistry
-  - DOMAIN-SUFFIX,segment.com # Segment数据分析
-  - DOMAIN-SUFFIX,segmentify.com # Segmentify
-  - DOMAIN-SUFFIX,statsig.com # Statsig实验
+  - DOMAIN-SUFFIX,ct.sendgrid.net
+  - DOMAIN-SUFFIX,featureassets.org
+  - DOMAIN-SUFFIX,honeycomb.io
+  - DOMAIN-SUFFIX,prodregistryv2.org
+  - DOMAIN-SUFFIX,segment.com
+  - DOMAIN-SUFFIX,segmentify.com
+  - DOMAIN-SUFFIX,statsig.com
 
   # > 效率 / 生产力工具
-  - DOMAIN,edgeservices.bing.com # Bing边缘服务
-  - DOMAIN-SUFFIX,any.do # Any.do待办
-  - DOMAIN-SUFFIX,asana.biz # Asana商务
-  - DOMAIN-SUFFIX,asana.com # Asana项目管理
-  - DOMAIN-SUFFIX,bingapis.com # Bing APIs
-  - DOMAIN-SUFFIX,buffer.com # Buffer社媒
-  - DOMAIN-SUFFIX,bufferapp.com # Buffer App
-  - DOMAIN-SUFFIX,clock.isc.org # ISC时钟
-  - DOMAIN-SUFFIX,slidesgo.com # Slidesgo PPT模板
-  - DOMAIN-SUFFIX,suno.com # Suno音乐
-  - DOMAIN-SUFFIX,tealhq.com # Teal HQ效率工具
-  - DOMAIN-SUFFIX,wondershare.com # 万兴软件
-  - DOMAIN-SUFFIX,wp.com # WordPress
-  - DOMAIN-SUFFIX,zapier.com # Zapier自动化
+  - DOMAIN,edgeservices.bing.com
+  - DOMAIN-SUFFIX,any.do
+  - DOMAIN-SUFFIX,asana.biz
+  - DOMAIN-SUFFIX,asana.com
+  - DOMAIN-SUFFIX,bingapis.com
+  - DOMAIN-SUFFIX,buffer.com
+  - DOMAIN-SUFFIX,bufferapp.com
+  - DOMAIN-SUFFIX,clock.isc.org
+  - DOMAIN-SUFFIX,slidesgo.com
+  - DOMAIN-SUFFIX,suno.com
+  - DOMAIN-SUFFIX,tealhq.com
+  - DOMAIN-SUFFIX,wondershare.com
+  - DOMAIN-SUFFIX,wp.com
+  - DOMAIN-SUFFIX,zapier.com
 
   # > 遗漏的 AI / 开发工具
-  - DOMAIN,chat.mistral.ai # Mistral聊天
-  - DOMAIN,dia-blocklists-release.diabrowser.engineering # Dia广告拦截
-  - DOMAIN-SUFFIX,diabrowser.com # Dia浏览器主域名
+  - DOMAIN,chat.mistral.ai
+  - DOMAIN,dia-blocklists-release.diabrowser.engineering
+  - DOMAIN-SUFFIX,diabrowser.com
 
   # > Adobe 服务
   - DOMAIN-SUFFIX,senseicore.adobe.io
+
+  # > Adobe 国外服务
+  - DOMAIN-KEYWORD,adobe
+  - DOMAIN-SUFFIX,adobe.com
+  - DOMAIN-SUFFIX,adobe.io

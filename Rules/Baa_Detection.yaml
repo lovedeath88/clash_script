@@ -1,8 +1,0 @@
-# 网络检测网站 → 开启代理；不创建独立策略组
-# 仅包含匹配条件；策略与优先级由扩展脚本指定。
-payload:
-  - DOMAIN-SUFFIX,browserleaks.com
-  - DOMAIN-SUFFIX,browserleaks.org
-  - DOMAIN-SUFFIX,browserleaks.net
-  - DOMAIN-SUFFIX,ipcheck.ing
-  - DOMAIN-SUFFIX,every1dns.net

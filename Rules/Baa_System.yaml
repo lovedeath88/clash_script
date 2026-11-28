@@ -1,5 +1,6 @@
-# 局域网与时间同步 → DIRECT；不拦截 STUN
-# classical 规则只包含匹配条件；策略由扩展脚本的 RULE-SET 指定。
+# 用途：本机、局域网和时间同步。
+# 出口：DIRECT；不包含全局 STUN 拦截。
+# 维护：仅写匹配条件；策略及优先级在扩展脚本中定义。
 payload:
   # > 时间同步（直连）
   - DOMAIN,ntp-b.nist.gov

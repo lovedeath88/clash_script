@@ -1,191 +1,208 @@
-# 自定义国内与应用 → 关闭代理（默认 DIRECT）
-# classical 规则只包含匹配条件；策略由扩展脚本的 RULE-SET 指定。
+# 用途：自定义国内服务域名和直连例外。
+# 出口：“关闭代理”组，默认 DIRECT。
+# 维护：仅写匹配条件；策略及优先级在扩展脚本中定义。
 payload:
   # > 自定义国内直连
-  - DOMAIN-SUFFIX,161725.xyz # 个性域名
-  - DOMAIN-SUFFIX,cn # 匹配所有 .cn 域名
+  - DOMAIN-SUFFIX,161725.xyz
+  - DOMAIN-SUFFIX,cn
 
   # > 影视音乐
-  - DOMAIN-KEYWORD,gying # 观影GYING
-  - DOMAIN-SUFFIX,eacg1.com # 番剧
-  - DOMAIN-SUFFIX,gying.net # 观影GYING
-  - DOMAIN-SUFFIX,yinfans.me # 音丝范（电影下载）
+  - DOMAIN-KEYWORD,gying
+  - DOMAIN-SUFFIX,eacg1.com
+  - DOMAIN-SUFFIX,gying.net
+  - DOMAIN-SUFFIX,yinfans.me
 
   # > 网络教育
-  - DOMAIN-SUFFIX,2qj.com # 巧匠课堂
-  - DOMAIN-SUFFIX,626cg.com # 626cg资源站
-  - DOMAIN-SUFFIX,aboutcg.org # Aboutcg教育
-  - DOMAIN-SUFFIX,cctalk.com # CCtalk教育
-  - DOMAIN-SUFFIX,enjoycg.com # enjoycg
-  - DOMAIN-SUFFIX,gogoup.com # 站酷高高手
-  - DOMAIN-SUFFIX,huke88.com # 虎课网
-  - DOMAIN-SUFFIX,icourse163.com # 中国大学MOOC
-  - DOMAIN-SUFFIX,motioner.tw # motioner台湾设计
-  - DOMAIN-SUFFIX,shenyecg.com # 深夜CG
-  - DOMAIN-SUFFIX,shida66.com # 视达网
-  - DOMAIN-SUFFIX,uiiiuiii.com # uiiiuiii教育
-  - DOMAIN-SUFFIX,yiihuu.com # 翼狐
+  - DOMAIN-SUFFIX,2qj.com
+  - DOMAIN-SUFFIX,626cg.com
+  - DOMAIN-SUFFIX,aboutcg.org
+  - DOMAIN-SUFFIX,cctalk.com
+  - DOMAIN-SUFFIX,enjoycg.com
+  - DOMAIN-SUFFIX,gogoup.com
+  - DOMAIN-SUFFIX,huke88.com
+  - DOMAIN-SUFFIX,icourse163.com
+  - DOMAIN-SUFFIX,motioner.tw
+  - DOMAIN-SUFFIX,shenyecg.com
+  - DOMAIN-SUFFIX,shida66.com
+  - DOMAIN-SUFFIX,uiiiuiii.com
+  - DOMAIN-SUFFIX,yiihuu.com
 
   # > 设计网站
-  - DOMAIN-SUFFIX,digitaling.com # 数英
-  - DOMAIN-SUFFIX,ggac.com # GGAC数字艺术平台
-  - DOMAIN-SUFFIX,puxiang.com # 普象工业设计网
-  - DOMAIN-SUFFIX,uisdc.com # 优设
-  - DOMAIN-SUFFIX,zhisheji.com # 致设计
+  - DOMAIN-SUFFIX,digitaling.com
+  - DOMAIN-SUFFIX,ggac.com
+  - DOMAIN-SUFFIX,puxiang.com
+  - DOMAIN-SUFFIX,uisdc.com
+  - DOMAIN-SUFFIX,zhisheji.com
 
   # > 软件严选
-  - DOMAIN-SUFFIX,52pojie.com # 52破解
-  - DOMAIN-SUFFIX,appinn.com # 小众软件
-  - DOMAIN-SUFFIX,gaoding.com # 搞定设计
-  - DOMAIN-SUFFIX,gfxcamp.com # 智齿一号
-  - DOMAIN-SUFFIX,ghxi.com # 果壳剥壳
-  - DOMAIN-SUFFIX,go.itab.link # iTab 游览标签页
-  - DOMAIN-SUFFIX,oft.macxf.com # 软件先锋
-  - DOMAIN-SUFFIX,softgj.com # 软件管家
-  - DOMAIN-SUFFIX,xkonglong.com # 小恐龙Word排版助手
+  - DOMAIN-SUFFIX,52pojie.com
+  - DOMAIN-SUFFIX,appinn.com
+  - DOMAIN-SUFFIX,gaoding.com
+  - DOMAIN-SUFFIX,gfxcamp.com
+  - DOMAIN-SUFFIX,ghxi.com
+  - DOMAIN-SUFFIX,go.itab.link
+  - DOMAIN-SUFFIX,oft.macxf.com
+  - DOMAIN-SUFFIX,softgj.com
+  - DOMAIN-SUFFIX,xkonglong.com
 
   # > 论坛
-  - DOMAIN-SUFFIX,bhmeng.com # 板绘梦
-  - DOMAIN-SUFFIX,btbat.com # R站设计
-  - DOMAIN-SUFFIX,c4dco.com # 一酷CG资源网
-  - DOMAIN-SUFFIX,c4dsky.com # 书生CG资源网
-  - DOMAIN-SUFFIX,chenwenb.com # 大元网
-  - DOMAIN-SUFFIX,freepik.com # icon图标下载
-  - DOMAIN-SUFFIX,lookae.com # lookae特效网
-  - DOMAIN-SUFFIX,shejibaozang.com # 设计宝藏
-  - DOMAIN-SUFFIX,uusjzy.com # 悠悠设计资源网
-  - DOMAIN-SUFFIX,zycku.com # CG资源仓库网
+  - DOMAIN-SUFFIX,bhmeng.com
+  - DOMAIN-SUFFIX,btbat.com
+  - DOMAIN-SUFFIX,c4dco.com
+  - DOMAIN-SUFFIX,c4dsky.com
+  - DOMAIN-SUFFIX,chenwenb.com
+  - DOMAIN-SUFFIX,freepik.com
+  - DOMAIN-SUFFIX,lookae.com
+  - DOMAIN-SUFFIX,shejibaozang.com
+  - DOMAIN-SUFFIX,uusjzy.com
+  - DOMAIN-SUFFIX,zycku.com
 
   # > 模型网
-  - DOMAIN-SUFFIX,3d66.com # 3D溜溜网
-  - DOMAIN-SUFFIX,cgmodel.com # CG模型网
-  - DOMAIN-SUFFIX,daz3ddl.com # daz3d下载站
-  - DOMAIN-SUFFIX,ltpmx.com # 立体派
-  - DOMAIN-SUFFIX,mobangku.com # 魔棒库
-  - DOMAIN-SUFFIX,turbosquid.com # turbosquid
+  - DOMAIN-SUFFIX,3d66.com
+  - DOMAIN-SUFFIX,cgmodel.com
+  - DOMAIN-SUFFIX,daz3ddl.com
+  - DOMAIN-SUFFIX,ltpmx.com
+  - DOMAIN-SUFFIX,mobangku.com
+  - DOMAIN-SUFFIX,turbosquid.com
 
   # > 摄影
-  - DOMAIN-SUFFIX,dili360.com # 中国国家地理
-  - DOMAIN-SUFFIX,fengniao.com # 蜂鸟网
-  - DOMAIN-SUFFIX,skypixel.com # 全球航拍摄影社区
-  - DOMAIN-SUFFIX,xinpianchang.com # 新片场
+  - DOMAIN-SUFFIX,dili360.com
+  - DOMAIN-SUFFIX,fengniao.com
+  - DOMAIN-SUFFIX,skypixel.com
+  - DOMAIN-SUFFIX,xinpianchang.com
 
   # > 绘画
-  - DOMAIN-SUFFIX,gracg.com # 涂鸦王国
+  - DOMAIN-SUFFIX,gracg.com
 
   # > 字体网站
-  - DOMAIN-SUFFIX,100font.com # 免费商用字体
-  - DOMAIN-SUFFIX,fontstorage.com # 英文免费字体
-  - DOMAIN-SUFFIX,hellofont.com # 字由
-  - DOMAIN-SUFFIX,ifonts.com # 以方
-  - DOMAIN-SUFFIX,izihun.com # 字魂网
-  - DOMAIN-SUFFIX,qiuziti.com # 求字体
-  - DOMAIN-SUFFIX,wenyue.com # 文悦字库
-  - DOMAIN-SUFFIX,ziticq.com # 字体传奇
-  - DOMAIN-SUFFIX,zitijia.com # 字体家
+  - DOMAIN-SUFFIX,100font.com
+  - DOMAIN-SUFFIX,fontstorage.com
+  - DOMAIN-SUFFIX,hellofont.com
+  - DOMAIN-SUFFIX,ifonts.com
+  - DOMAIN-SUFFIX,izihun.com
+  - DOMAIN-SUFFIX,qiuziti.com
+  - DOMAIN-SUFFIX,wenyue.com
+  - DOMAIN-SUFFIX,ziticq.com
+  - DOMAIN-SUFFIX,zitijia.com
 
   # > 图库
-  - DOMAIN-SUFFIX,588ku.com # 千库网
-  - DOMAIN-SUFFIX,58pic.com # 千图网
-  - DOMAIN-SUFFIX,90sheji.com # 90设计
-  - DOMAIN-SUFFIX,chuangkit.com # 创客贴
-  - DOMAIN-SUFFIX,gtn9.com # 古田路9号，版权设计
-  - DOMAIN-SUFFIX,hellorf.com # 站酷海洛
-  - DOMAIN-SUFFIX,huaban.com # 花瓣网
-  - DOMAIN-SUFFIX,ibaotu.com # 包图网
-  - DOMAIN-SUFFIX,iconpark.oceanengine.com # 字节跳动矢量库
-  - DOMAIN-SUFFIX,tuchong.com # 图虫
+  - DOMAIN-SUFFIX,588ku.com
+  - DOMAIN-SUFFIX,58pic.com
+  - DOMAIN-SUFFIX,90sheji.com
+  - DOMAIN-SUFFIX,chuangkit.com
+  - DOMAIN-SUFFIX,gtn9.com
+  - DOMAIN-SUFFIX,hellorf.com
+  - DOMAIN-SUFFIX,huaban.com
+  - DOMAIN-SUFFIX,ibaotu.com
+  - DOMAIN-SUFFIX,iconpark.oceanengine.com
+  - DOMAIN-SUFFIX,tuchong.com
 
   # > 文档
-  - DOMAIN-SUFFIX,badjs.weixinbridge.com # 微信公众号文章
-  - DOMAIN-SUFFIX,shimo.im # 石墨文档
+  - DOMAIN-SUFFIX,badjs.weixinbridge.com
+  - DOMAIN-SUFFIX,shimo.im
 
   # > 在线生图Ai平台
-  - DOMAIN-SUFFIX,d.design # 堆友
-  - DOMAIN-SUFFIX,designkit.com # 美图设计室
-  - DOMAIN-SUFFIX,haiyi.art # 海艺AI
-  - DOMAIN-SUFFIX,jiazuo.taobao.com # 家作（家装类型）
-  - DOMAIN-SUFFIX,jimeng.jianying.com # 即梦AI
-  - DOMAIN-SUFFIX,klingai.com # 可灵AI
-  - DOMAIN-SUFFIX,liblib.art # 哩布哩布AI
-  - DOMAIN-SUFFIX,liblib.tv # liblib.tv
+  - DOMAIN-SUFFIX,d.design
+  - DOMAIN-SUFFIX,designkit.com
+  - DOMAIN-SUFFIX,haiyi.art
+  - DOMAIN-SUFFIX,jiazuo.taobao.com
+  - DOMAIN-SUFFIX,jimeng.jianying.com
+  - DOMAIN-SUFFIX,klingai.com
+  - DOMAIN-SUFFIX,liblib.art
+  - DOMAIN-SUFFIX,liblib.tv
 
   # > 国内AI模型
-  - DOMAIN-SUFFIX,01.ai # 零一万物
-  - DOMAIN-SUFFIX,baichuan-ai.com # 百川智能
-  - DOMAIN-SUFFIX,bailian.aliyun.com # 阿里百炼平台
-  - DOMAIN-SUFFIX,bce.baidu.com # 百度智能云
-  - DOMAIN-SUFFIX,cloudsway.com # 云从科技
-  - DOMAIN-SUFFIX,dashscope.aliyun.com # 阿里百炼API
-  - DOMAIN-SUFFIX,deepseek.com # DeepSeek
-  - DOMAIN-SUFFIX,doubao.com # 豆包
-  - DOMAIN-SUFFIX,hailuoai.com # 海螺AI
-  - DOMAIN-SUFFIX,hunyuan.tencent.com # 腾讯混元
-  - DOMAIN-SUFFIX,kimi.com # Kimi开发平台
-  - DOMAIN-SUFFIX,lingyiwanwu.com # 零一万物平台
-  - DOMAIN-SUFFIX,minimax.com # MiniMax
-  - DOMAIN-SUFFIX,minimaxi.com # MiniMax开发平台
-  - DOMAIN-SUFFIX,qianwen.com # 千问
-  - DOMAIN-SUFFIX,sensetime.com # 商汤日日新
-  - DOMAIN-SUFFIX,stepfun.com # 阶跃星辰
-  - DOMAIN-SUFFIX,tongyi.aliyun.com # 通义千问
-  - DOMAIN-SUFFIX,yiyan.baidu.com # 文心一言
-  - DOMAIN-SUFFIX,yuanbao.tencent.com # 腾讯元宝
-  - DOMAIN-SUFFIX,zhida.ai # 知乎直答
-
-  # > 一些软件禁用
-  - PROCESS-NAME,BaiduNetdisk.exe # 百度云盘
-  - PROCESS-NAME,baidunetdiskhost.exe # 百度云盘
-  - PROCESS-NAME,Clash for Windows.exe # clash
-  - PROCESS-NAME,Clash Party.exe # Clash
-  - PROCESS-NAME,cloudmusic.exe # 网易云音乐
-  - PROCESS-NAME,node.exe # Node
-  - PROCESS-NAME,QQ.exe # QQ
-  - PROCESS-NAME,QQEX.exe # QQ
-  - PROCESS-NAME,quark.exe # 夸克
-  - PROCESS-NAME,smartscreen.exe # Windows
-  - PROCESS-NAME,TencentDocs.exe # 腾讯文档
-  - PROCESS-NAME,Weixin.exe # 微信
-  - PROCESS-NAME,WeMail.exe # 企业微信
-  - PROCESS-NAME,wwmapp.exe # 企业微信
-  - PROCESS-NAME,WXWorkWeb.exe # 企业微信
-
-  # > 国内编程相关
-  - PROCESS-NAME,CodeBuddy CN.exe # CodeBuddy CN.exe
-  - PROCESS-NAME,CodeBuddy.exe # CodeBuddy.exe
-  - PROCESS-NAME,Marvis.exe # Marvis.exe
-  - PROCESS-NAME,Qoder.exe # Qoder.exe
-  - PROCESS-NAME,TRAE SOLO CN.exe # TRAE SOLO CN.exe
-  - PROCESS-NAME,WorkBuddy.exe # WorkBuddy.exe
-
-  # > 系统服务（直连）
-  - PROCESS-NAME,svchost.exe # Windows服务主机
+  - DOMAIN-SUFFIX,01.ai
+  - DOMAIN-SUFFIX,baichuan-ai.com
+  - DOMAIN-SUFFIX,bailian.aliyun.com
+  - DOMAIN-SUFFIX,bce.baidu.com
+  - DOMAIN-SUFFIX,cloudsway.com
+  - DOMAIN-SUFFIX,dashscope.aliyun.com
+  - DOMAIN-SUFFIX,deepseek.com
+  - DOMAIN-SUFFIX,doubao.com
+  - DOMAIN-SUFFIX,hailuoai.com
+  - DOMAIN-SUFFIX,hunyuan.tencent.com
+  - DOMAIN-SUFFIX,kimi.com
+  - DOMAIN-SUFFIX,lingyiwanwu.com
+  - DOMAIN-SUFFIX,minimax.com
+  - DOMAIN-SUFFIX,minimaxi.com
+  - DOMAIN-SUFFIX,qianwen.com
+  - DOMAIN-SUFFIX,sensetime.com
+  - DOMAIN-SUFFIX,stepfun.com
+  - DOMAIN-SUFFIX,tongyi.aliyun.com
+  - DOMAIN-SUFFIX,yiyan.baidu.com
+  - DOMAIN-SUFFIX,yuanbao.tencent.com
+  - DOMAIN-SUFFIX,zhida.ai
 
   # > 需直连的服务
-  - DOMAIN,analytics.strava.com # Strava运动分析
-  - DOMAIN,app.adjust.com # 移动归因统计
-  - DOMAIN,app.appsflyer.com # 移动归因统计
-  - DOMAIN,fairplay.l.qq.com # 腾讯视频DRM
-  - DOMAIN,livew.l.qq.com # 腾讯视频直播
-  - DOMAIN,log.mmstat.com # 阿里埋点统计
-  - DOMAIN,msg.umeng.com # 友盟推送统计
-  - DOMAIN,msg.umengcloud.com # 友盟云推送统计
-  - DOMAIN,sycm.mmstat.com # 阿里生意参谋
-  - DOMAIN,vd.l.qq.com # 腾讯视频分发
-  - DOMAIN,vi.l.qq.com # 腾讯视频资源
+  - DOMAIN,analytics.strava.com
+  - DOMAIN,app.adjust.com
+  - DOMAIN,app.appsflyer.com
+  - DOMAIN,fairplay.l.qq.com
+  - DOMAIN,livew.l.qq.com
+  - DOMAIN,log.mmstat.com
+  - DOMAIN,msg.umeng.com
+  - DOMAIN,msg.umengcloud.com
+  - DOMAIN,sycm.mmstat.com
+  - DOMAIN,vd.l.qq.com
+  - DOMAIN,vi.l.qq.com
 
   # > 中转API平台
-  - DOMAIN-KEYWORD,sillydream # sillydream
-  - DOMAIN-SUFFIX,api.xzzzzz.com # xzzzzz.com
-  - DOMAIN-SUFFIX,blcay.ai # 帕拉图
-  - DOMAIN-SUFFIX,gemai.cc # 哈基米
-  - DOMAIN-SUFFIX,jinkundong.store # GragonAPI
+  - DOMAIN-KEYWORD,sillydream
+  - DOMAIN-SUFFIX,api.xzzzzz.com
+  - DOMAIN-SUFFIX,blcay.ai
+  - DOMAIN-SUFFIX,gemai.cc
+  - DOMAIN-SUFFIX,jinkundong.store
 
   # > 自定义直连站点
-  - DOMAIN-KEYWORD,adobe # 自定义直连；规则集的动作由扩展脚本指定
-  - DOMAIN-SUFFIX,adobe.com # 自定义直连；规则集的动作由扩展脚本指定
-  - DOMAIN-SUFFIX,adobe.io # 自定义直连；规则集的动作由扩展脚本指定
-  - DOMAIN-SUFFIX,dangxun.com # 电商哈士奇
-  - DOMAIN-SUFFIX,haodanku.com # 好单库（返利/导购）
-  - DOMAIN-SUFFIX,sso.jd.hk # 京东香港SSO登录
-  - DOMAIN-SUFFIX,zzbtool.com # 电商至尊宝
+  - DOMAIN-SUFFIX,dangxun.com
+  - DOMAIN-SUFFIX,haodanku.com
+  - DOMAIN-SUFFIX,sso.jd.hk
+  - DOMAIN-SUFFIX,zzbtool.com
+
+  # > 百度（国内业务，包含其海外 CDN 访问）
+  - DOMAIN-SUFFIX,baidu.com
+  - DOMAIN-SUFFIX,bdstatic.com
+  - DOMAIN-SUFFIX,bdimg.com
+  - DOMAIN-SUFFIX,bcebos.com
+  - DOMAIN-SUFFIX,baidubce.com
+
+  # > 阿里与支付（国内业务，包含其海外 CDN 访问）
+  - DOMAIN-SUFFIX,taobao.com
+  - DOMAIN-SUFFIX,tmall.com
+  - DOMAIN-SUFFIX,alicdn.com
+  - DOMAIN-SUFFIX,alipay.com
+  - DOMAIN-SUFFIX,alipayobjects.com
+  - DOMAIN-SUFFIX,aliyun.com
+  - DOMAIN-SUFFIX,aliyuncs.com
+
+  # > 京东（国内业务，包含其海外 CDN 访问）
+  - DOMAIN-SUFFIX,jd.com
+  - DOMAIN-SUFFIX,360buyimg.com
+
+  # > 字节国内服务（国内业务，包含其海外 CDN 访问）
+  - DOMAIN-SUFFIX,douyin.com
+  - DOMAIN-SUFFIX,douyincdn.com
+  - DOMAIN-SUFFIX,toutiao.com
+  - DOMAIN-SUFFIX,byteimg.com
+
+  # > 网易（国内业务，包含其海外 CDN 访问）
+  - DOMAIN-SUFFIX,163.com
+  - DOMAIN-SUFFIX,126.com
+  - DOMAIN-SUFFIX,126.net
+  - DOMAIN-SUFFIX,netease.com
+
+  # > 微博与新浪（国内业务，包含其海外 CDN 访问）
+  - DOMAIN-SUFFIX,weibo.com
+  - DOMAIN-SUFFIX,weibo.cn
+  - DOMAIN-SUFFIX,sina.com.cn
+  - DOMAIN-SUFFIX,sinaimg.cn
+
+  # > 哔哩哔哩（国内业务，包含其海外 CDN 访问）
+  - DOMAIN-SUFFIX,bilibili.com
+  - DOMAIN-SUFFIX,bilivideo.com
+  - DOMAIN-SUFFIX,hdslb.com
+
+  # > 知乎（国内业务，包含其海外 CDN 访问）
+  - DOMAIN-SUFFIX,zhihu.com
+  - DOMAIN-SUFFIX,zhimg.com
