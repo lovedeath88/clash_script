@@ -1,6 +1,0 @@
-# 用途：常见桌面浏览器发出的 UDP；目的端口不限，包括 WebRTC 和 QUIC。
-# 出口：公网目标使用“开启代理”；节点不支持 UDP 时由脚本中的同条件 REJECT 阻断。
-# 边界：私有目标由前置规则直连；未列出的浏览器或内嵌浏览器不在此进程范围内。
-# 维护：进程名忽略大小写；不按网页域名或检测站点区分。
-payload:
-  - AND,((NETWORK,UDP),(PROCESS-NAME-REGEX,(?i)^(chrome|msedge|firefox|brave|opera|vivaldi|arc|zen|librewolf|chromium|thorium|waterfox|floorp|360chrome|360se|qqbrowser)\.exe$))
