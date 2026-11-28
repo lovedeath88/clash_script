@@ -273,6 +273,14 @@ function main(config) {
     },
   ];
 
+  // 无法按地区识别的新机场节点，也可以直接手动选择。
+  const allNodes = {name: "全部节点", type: "select", "include-all": true, icon: repository + "/icon/Select.png"};
+  const firstRegion = config["proxy-groups"].findIndex(group => group.type === "fallback");
+  config["proxy-groups"].splice(firstRegion, 0, allNodes);
+  for (const name of ["开启代理", "GPT", "Google", "Ai智能"]) {
+    config["proxy-groups"].find(group => group.name === name).proxies.push("全部节点");
+  }
+
   // 规则集通用配置（统一更新频率与格式）
   const ruleProviderCommon = {
     "type": "http",
