@@ -1,5 +1,5 @@
 function main(config) {
-  // 专用服务规则集中维护，同时生成 Rules/ 下可复用的规则文件。
+  // GPT、Google 路由规则分别维护于 Rules/；以下域名用于专用 DNS 出口策略。
   const gptRules = [
     "DOMAIN-SUFFIX,chatgpt.com",
     "DOMAIN-SUFFIX,openai.com",
@@ -93,70 +93,70 @@ function main(config) {
   };
 
   config["proxy-groups"] = [
-    {"name": "GPT", "type": "select", "proxies": ["开启代理", "🇺🇸美国测速⚡", "🇺🇸美国手动", "🇯🇵日本手动", "🇯🇵日本轮转🔁", "🇸🇬新加坡轮转🔁", "Ai智能"], "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/GPT.png"},
-    {"name": "Google", "type": "select", "proxies": ["开启代理", "🇯🇵日本手动", "🇯🇵日本轮转🔁", "🇸🇬新加坡轮转🔁", "🇺🇸美国手动", "🇺🇸美国测速⚡"], "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/Google.png"},
+    {"name": "GPT", "type": "select", "proxies": ["开启代理", "🇺🇸美国测速⚡", "🇺🇸美国手动", "🇯🇵日本手动", "🇯🇵日本轮转🔁", "🇸🇬新加坡轮转🔁", "Ai智能"], "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/GPT.png"},
+    {"name": "Google", "type": "select", "proxies": ["开启代理", "🇯🇵日本手动", "🇯🇵日本轮转🔁", "🇸🇬新加坡轮转🔁", "🇺🇸美国手动", "🇺🇸美国测速⚡"], "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/Google.png"},
     {
       ...groupBaseOption,
       "name": "Ai智能",
       "type": "select",
       "proxies": ["🇯🇵日本轮转🔁", "🇸🇬新加坡轮转🔁", "🇺🇸美国测速⚡", "🇺🇸美国手动", "🇯🇵日本测速⚡", "🇯🇵日本手动", "🇹🇼台湾测速⚡", "🇹🇼台湾手动", "🇸🇬新加坡测速⚡", "🇸🇬新加坡手动", "关闭代理", "开启代理"],
-      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/Ai.png"
+      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/Ai.png"
     },
     {
       ...groupBaseOption,
       "name": "开启代理",
       "type": "select",
       "proxies": ["DIRECT", "🇭🇰香港轮转🔁", "🇺🇸美国轮转🔁", "🇯🇵日本轮转🔁", "🇸🇬新加坡轮转🔁", "🇭🇰香港测速⚡", "🇭🇰香港手动", "🇯🇵日本测速⚡", "🇯🇵日本手动", "🇰🇷韩国测速⚡", "🇺🇸美国测速⚡", "🇺🇸美国手动", "🇸🇬新加坡测速⚡", "🇹🇼台湾测速⚡", "🇹🇼台湾手动"],
-      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/Airport.png"
+      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/Airport.png"
     },
     {
       ...groupBaseOption,
       "name": "广告拦截",
       "type": "select",
       "proxies": ["REJECT", "关闭代理"],
-      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/adguard.png"
+      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/adguard.png"
     },
     {
       ...groupBaseOption,
       "name": "隐私保护",
       "type": "select",
       "proxies": ["REJECT", "关闭代理"],
-      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/Ip.png"
+      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/Ip.png"
     },
     {
       ...groupBaseOption,
       "name": "关闭代理",
       "type": "select",
       "proxies": ["DIRECT", "开启代理"],
-      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/China.png"
+      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/China.png"
     },
     {
       ...groupBaseOption,
       "name": "番剧出差",
       "type": "select",
       "proxies": ["关闭代理", "🇭🇰香港测速⚡"],
-      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/bilibili.png"
+      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/bilibili.png"
     },
     {
       ...groupBaseOption,
       "name": "番剧分流",
       "type": "select",
       "proxies": ["关闭代理", "🇭🇰香港测速⚡", "🇹🇼台湾测速⚡"],
-      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/refs/heads/master/icon/Fallback.png"
+      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/refs/heads/main/icon/Fallback.png"
     },
     {
       ...groupBaseOption,
       "name": "国内_Game",
       "type": "select",
       "proxies": ["关闭代理", "开启代理"],
-      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/Game.png"
+      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/Game.png"
     },
     {
       ...groupBaseOption,
       "name": "国外_Game",
       "type": "select",
       "proxies": ["关闭代理", "开启代理", "🇭🇰香港测速⚡", "🇸🇬新加坡测速⚡"],
-      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/Steam.png"
+      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/Steam.png"
     },
     {
       ...groupBaseOption,
@@ -165,14 +165,14 @@ function main(config) {
       "include-all": true,
       "filter": "(?i)^(?!.*(?:HK|hk|🇭🇰|hongkong|港|JP|jp|🇯🇵|Japan|日本|KR|kr|🇰🇷|korea|韩国|TW|tw|🇹🇼|Taiwan|台湾|US|us|🇺🇸|America|美国|SG|sg|🇸🇬|singapore|新加坡|🏷|t\\.me)).*",
       "proxies": ["开启代理", "关闭代理"],
-      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/GitHub.png"
+      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/GitHub.png"
     },
     {
       ...groupBaseOption,
       "name": "黑白名单",
       "type": "select",
       "proxies": ["开启代理", "关闭代理", "🇭🇰香港测速⚡"],
-      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/Select.png"
+      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/Select.png"
     },
     // 故障回退组：按顺序选择可用节点，30 秒为健康检查间隔，并非定时更换 IP。
     {
@@ -311,8 +311,8 @@ function main(config) {
 
   // 规则集配置
   const ruleProviders = {
-    GPT: {type: "inline", behavior: "classical", payload: gptRules},
-    Google: {type: "inline", behavior: "classical", payload: googleRules},
+    GPT: {...ruleProviderCommon, behavior: "classical", url: "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_GPT.yaml", path: "./Rules/Baa_GPT.yaml"},
+    Google: {...ruleProviderCommon, behavior: "classical", url: "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_Google.yaml", path: "./Rules/Baa_Google.yaml"},
     "reject": {
       ...ruleProviderCommon,
       "behavior": "domain",
@@ -402,31 +402,31 @@ function main(config) {
     "Baa_CN": {
       ...ruleProviderCommon,
       "behavior": "classical",
-      "url": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/Rules/Baa_CN.yaml",
+      "url": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_CN.yaml",
       "path": "./Rules/Baa_CN.yaml"
     },
     "Baa_Agent": {
       ...ruleProviderCommon,
       "behavior": "classical",
-      "url": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/Rules/Baa_Agent.yaml",
+      "url": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_Agent.yaml",
       "path": "./Rules/Baa_Agent.yaml"
     },
     "Baa_USA": {
       ...ruleProviderCommon,
       "behavior": "classical",
-      "url": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/Rules/Baa_USA.yaml",
+      "url": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_USA.yaml",
       "path": "./Rules/Baa_USA.yaml"
     },
     "Baa_System": {
       ...ruleProviderCommon,
       "behavior": "classical",
-      "url": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/Rules/Baa_System.yaml",
+      "url": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_System.yaml",
       "path": "./Rules/Baa_System.yaml"
     },
     "Baa_Final": {
       ...ruleProviderCommon,
       "behavior": "classical",
-      "url": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/Rules/Baa_Final.yaml",
+      "url": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_Final.yaml",
       "path": "./Rules/Baa_Final.yaml"
     },
   };

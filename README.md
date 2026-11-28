@@ -30,7 +30,7 @@ TUN 是否启用由客户端开关控制。脚本只配置严格路由及 UDP/TC
 
 DNS 默认使用通过「开启代理」连接的国际 DoH，国内域名和节点域名使用国内 DoH。GPT、Google 的登录/API/资源域名各自使用通过同名组连接的 DoH，避免两个服务交叉使用出口；已知 STUN 的精确域名例外继续跟随「开启代理」。
 
-GPT 与 Google 的域名和进程规则分别集中在脚本的 `gptRules`、`googleRules` 中。运行时以 inline classical 规则集加载，不依赖首次下载；`Rules/Baa_GPT.yaml`、`Rules/Baa_Google.yaml` 提供对应规则供其他配置复用。通用 `Baa_Agent` 保留作其余 AI 服务的后续匹配，不覆盖前面的专用组。
+GPT 与 Google 的域名和进程规则分别维护在 `Rules/Baa_GPT.yaml`、`Rules/Baa_Google.yaml`，两份扩展脚本通过 HTTP classical 规则集加载，每 24 小时检查更新。脚本中的 `gptRules`、`googleRules` 用于已知域名的专用 DNS 出口策略；新增域名如需指定同组 DNS，也应同步补充两份脚本。通用 `Baa_Agent` 保留作其余 AI 服务的后续匹配，不覆盖前面的专用组。
 
 `every1dns.net` 探针在 Cloudflare 解析链路下可能报告 `127.0.0.1` 或 `::1`。该域名单独使用经「开启代理」连接的 Google DoH，并排除 Fake-IP，让探针域名在本机按指定解析器完成真实解析，避免代理节点再次解析；这不是额外代理组，也不改变国内 DNS 策略。
 
@@ -44,8 +44,19 @@ GPT 与 Google 的域名和进程规则分别集中在脚本的 `gptRules`、`go
 | `clash_script_x0.js` | 排除倍率标记节点的扩展脚本 |
 | `Rules/` | 自定义 Baa 规则集，保留原下载地址 |
 | `icon/` | 图标，保留原下载地址 |
+| `.github/workflows/sync-rules.yml` | 自动检查规则更新并创建审核 PR |
 
 项目仅保留 Clash Verge 扩展脚本、关联规则、图标和使用说明。订阅链接、节点密码、本机运行配置和客户端备份不应提交到 Git。
+
+## 规则更新
+
+默认分支为 `main`，本仓库图标和规则的拉取地址均使用 `main`。
+
+自动同步每天北京时间 10:00 检查上游 AI.list，也可在 GitHub Actions 手动运行。发现新增规则后，仅在 `codex/auto-sync-ai-rules` 分支提交 `Baa_Agent.yaml`、`Baa_USA.yaml` 的候选更新并创建 PR；已有 PR 会继续更新，无变化不创建 PR。审核分类和分流影响后手动合并，不直接写入 `main`，不自动合并。
+
+`Rules/Baa_GPT.yaml` 和 `Rules/Baa_Google.yaml` 独立维护，自动同步不会改动这两份文件，也会跳过识别为 GPT、Google 的候选规则。国内规则保持原样。规则文件合并后，客户端在规则集更新时加载；首次使用 HTTP 规则集需要能访问 GitHub 拉取地址。
+
+仓库需允许 GitHub Actions 创建 PR（Settings → Actions → General → Workflow permissions）。
 
 ## 规则来源
 

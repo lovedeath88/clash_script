@@ -1,3 +1,4 @@
+# GPT 专用规则：独立维护，不由通用 AI 自动同步流程修改。
 payload:
   - DOMAIN-SUFFIX,chatgpt.com
   - DOMAIN-SUFFIX,openai.com
