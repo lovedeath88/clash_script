@@ -1,6 +1,6 @@
 # Clash 订阅扩展脚本
 
-适用于使用 Mihomo 内核的 Clash Verge Rev。国内服务直连；Google、Antigravity、国外 DNS 检测和 WebRTC/STUN 请求统一跟随「开启代理」。
+适用于使用 Mihomo 内核的 Clash Verge Rev。GPT、Google 分组独立选择节点；国内服务直连；国外检测和 WebRTC/STUN 请求跟随「开启代理」。
 
 ## 使用
 
@@ -15,19 +15,22 @@ TUN 是否启用由客户端开关控制。脚本只配置严格路由及 UDP/TC
 | 流量 | 策略 |
 | --- | --- |
 | 微信、企业微信及其辅助进程 | 优先 DIRECT；程序内嵌网页同样直连 |
-| Google 登录、Google API、Antigravity | 开启代理，优先于通用国内域名规则 |
+| ChatGPT、OpenAI、Codex、ChatGPT 桌面客户端 | GPT，优先于通用 AI 和国内规则 |
+| Google 登录、Google API、Gemini、Antigravity | Google，优先于通用 AI 和国内规则 |
 | BrowserLeaks、IPCheck、已知国外 STUN | 开启代理 |
 | 局域网、国内域名及国内目的地址 | DIRECT |
 | 其他常见 STUN 端口 | 国内目标 DIRECT，国外目标开启代理 |
-| 其他 AI、游戏、影音服务 | 保留各自的原有策略组 |
+| 其他 AI、游戏、影音服务 | 保留 Ai智能和各自的原有策略组 |
 
-不再创建「Google服务」「DNS检测」「WebRTC代理」三个独立组。切换「开启代理」后，新建立的相关连接跟随新选择；现有长连接可能仍使用原出口，必要时关闭对应连接并重新访问。
+代理页顶部为 GPT、Google 两个组。两组可分别选择地区，也可选择「开启代理」来继承通用出口。不再创建「Google服务」「DNS检测」「WebRTC代理」三个旧组。切换后新连接使用新选择，现有长连接可能仍使用原出口，必要时关闭对应连接并重新访问。
 
-「开启代理」保留 DIRECT 选项。选择 DIRECT 就表示明确要求直连，Google 和上述国外服务也会随之直连。国外 WebRTC 需要所选节点支持 UDP；脚本不全局封禁 STUN 或 QUIC。
+「开启代理」保留 DIRECT 选项。选择 DIRECT 就表示要求通用国外流量直连；GPT、Google 只有在选择继承「开启代理」时才跟随它。国外 WebRTC/STUN 仍跟随通用出口，需要该节点支持 UDP；脚本不全局封禁 STUN 或 QUIC。
 
 四个轮转组按香港、美国、日本、新加坡连续排列，保留国旗和 🔁。轮转组的实际类型为 fallback：每 30 秒健康检查，优先选用顺序靠前的可用节点，并非定时更换 IP。Ai智能中也包含日本、新加坡轮转选项。
 
-DNS 默认使用通过「开启代理」连接的国际 DoH，国内域名和节点域名使用国内 DoH。国外 Google/检测/STUN 域名有明确的 DNS 例外，避免被通用地区规则误判。
+DNS 默认使用通过「开启代理」连接的国际 DoH，国内域名和节点域名使用国内 DoH。GPT、Google 的登录/API/资源域名各自使用通过同名组连接的 DoH，避免两个服务交叉使用出口；已知 STUN 的精确域名例外继续跟随「开启代理」。
+
+GPT 与 Google 的域名和进程规则分别集中在主脚本的 `gptRules`、`googleRules` 中。运行时以 inline classical 规则集加载，不依赖首次下载；同时生成 `Rules/Baa_GPT.yaml`、`Rules/Baa_Google.yaml` 供其他配置复用。通用 `Baa_Agent` 保留作其余 AI 服务的后续匹配，不覆盖前面的专用组。
 
 `every1dns.net` 探针在 Cloudflare 解析链路下可能报告 `127.0.0.1` 或 `::1`。该域名单独使用经「开启代理」连接的 Google DoH，并排除 Fake-IP，让探针域名在本机按指定解析器完成真实解析，避免代理节点再次解析；这不是额外代理组，也不改变国内 DNS 策略。
 

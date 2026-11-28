@@ -1,4 +1,34 @@
 function main(config) {
+  // 专用服务规则集中维护，同时生成 Rules/ 下可复用的规则文件。
+  const gptRules = [
+    "DOMAIN-SUFFIX,chatgpt.com",
+    "DOMAIN-SUFFIX,openai.com",
+    "DOMAIN-SUFFIX,oaistatic.com",
+    "DOMAIN-SUFFIX,oaiusercontent.com",
+    "DOMAIN-SUFFIX,chatgpt.livekit.cloud",
+    "PROCESS-NAME-REGEX,(?i)^(codex|chatgpt)\\.exe$",
+    "DOMAIN-WILDCARD,chatgpt-api-*.*.azurefd.net",
+    "DOMAIN-WILDCARD,chatgpt-async-webps-prod-*.webpubsub.azure.com",
+    "DOMAIN-WILDCARD,openaicom*.azurefd.net",
+    "DOMAIN-WILDCARD,openaicom-api-*.*.windows.net"
+];
+  const googleRules = [
+    "DOMAIN-SUFFIX,google.com",
+    "DOMAIN-SUFFIX,google.co.jp",
+    "DOMAIN-SUFFIX,google.com.hk",
+    "DOMAIN-SUFFIX,google.co.uk",
+    "DOMAIN-SUFFIX,googleapis.com",
+    "DOMAIN-SUFFIX,gstatic.com",
+    "DOMAIN-SUFFIX,googleusercontent.com",
+    "DOMAIN-SUFFIX,ggpht.com",
+    "DOMAIN-SUFFIX,google",
+    "DOMAIN-SUFFIX,goog",
+    "DOMAIN-SUFFIX,withgoogle.com",
+    "DOMAIN-SUFFIX,gvt1.com",
+    "DOMAIN-SUFFIX,gvt2.com",
+    "PROCESS-NAME-REGEX,(?i)^antigravity\\.exe$"
+];
+
 
   // ====================== 基础配置 ======================
   config["ipv6"] = false;
@@ -38,6 +68,14 @@ function main(config) {
   // 此探针使用 Cloudflare 时可能返回解析器内部回环地址；指定 Google DoH，仍走当前代理。
   config["dns"]["nameserver-policy"]["+.every1dns.net"] = ["https://8.8.4.4/dns-query#开启代理"];
 
+  // 登录、API 与资源域名使用同组的 DoH，避免两个服务交叉使用出口。
+  for (const rule of gptRules) {
+    if (rule.startsWith("DOMAIN-SUFFIX,")) config["dns"]["nameserver-policy"]["+." + rule.slice(14)] = ["https://1.1.1.1/dns-query#GPT", "https://8.8.4.4/dns-query#GPT"];
+  }
+  for (const rule of googleRules) {
+    if (rule.startsWith("DOMAIN-SUFFIX,")) config["dns"]["nameserver-policy"]["+." + rule.slice(14)] = ["https://1.1.1.1/dns-query#Google", "https://8.8.4.4/dns-query#Google"];
+  }
+
   if (!config["rules"]) config["rules"] = [];
 
   // Windows TUN：同时接管 UDP/TCP DNS，限制多网卡 DNS 外发。
@@ -55,6 +93,8 @@ function main(config) {
   };
 
   config["proxy-groups"] = [
+    {"name": "GPT", "type": "select", "proxies": ["开启代理", "🇺🇸美国测速⚡", "🇺🇸美国手动", "🇯🇵日本手动", "🇯🇵日本轮转🔁", "🇸🇬新加坡轮转🔁", "Ai智能"], "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/master/icon/Ai.png"},
+    {"name": "Google", "type": "select", "proxies": ["开启代理", "🇯🇵日本手动", "🇯🇵日本轮转🔁", "🇸🇬新加坡轮转🔁", "🇺🇸美国手动", "🇺🇸美国测速⚡"], "icon": "https://www.gstatic.com/images/branding/product/1x/googleg_48dp.png"},
     {
       ...groupBaseOption,
       "name": "Ai智能",
@@ -271,6 +311,8 @@ function main(config) {
 
   // 规则集配置
   const ruleProviders = {
+    GPT: {type: "inline", behavior: "classical", payload: gptRules},
+    Google: {type: "inline", behavior: "classical", payload: googleRules},
     "reject": {
       ...ruleProviderCommon,
       "behavior": "domain",
@@ -390,8 +432,10 @@ function main(config) {
   };
 
   // 规则列表（按优先级排序）
-  // 国内应用及国内服务直连；Google、国外检测和 STUN 统一跟随“开启代理”。
+  // GPT 与 Google 独立选组；国内直连，检测及国外 STUN 仍跟随“开启代理”。
   const rules = [
+    "GEOSITE,private,DIRECT",
+    "GEOIP,LAN,DIRECT,no-resolve",
     "PROCESS-NAME,Weixin.exe,DIRECT",
     "PROCESS-NAME,WeChat.exe,DIRECT",
     "PROCESS-NAME,WeChatAppEx.exe,DIRECT",
@@ -399,25 +443,6 @@ function main(config) {
     "PROCESS-NAME,WXWorkWeb.exe,DIRECT",
     "PROCESS-NAME,WeCom.exe,DIRECT",
     "PROCESS-NAME,wecom-agent.exe,DIRECT",
-    "PROCESS-NAME-REGEX,(?i)^antigravity\\.exe$,开启代理",
-    "DOMAIN-SUFFIX,google.com,开启代理",
-    "DOMAIN-SUFFIX,google.co.jp,开启代理",
-    "DOMAIN-SUFFIX,google.com.hk,开启代理",
-    "DOMAIN-SUFFIX,google.co.uk,开启代理",
-    "DOMAIN-SUFFIX,googleapis.com,开启代理",
-    "DOMAIN-SUFFIX,gstatic.com,开启代理",
-    "DOMAIN-SUFFIX,googleusercontent.com,开启代理",
-    "DOMAIN-SUFFIX,ggpht.com,开启代理",
-    "DOMAIN-SUFFIX,google,开启代理",
-    "DOMAIN-SUFFIX,goog,开启代理",
-    "DOMAIN-SUFFIX,withgoogle.com,开启代理",
-    "DOMAIN-SUFFIX,gvt1.com,开启代理",
-    "DOMAIN-SUFFIX,gvt2.com,开启代理",
-    "DOMAIN-SUFFIX,browserleaks.com,开启代理",
-    "DOMAIN-SUFFIX,browserleaks.org,开启代理",
-    "DOMAIN-SUFFIX,browserleaks.net,开启代理",
-    "DOMAIN-SUFFIX,ipcheck.ing,开启代理",
-    "DOMAIN-SUFFIX,every1dns.net,开启代理",
     "DOMAIN,stun.l.google.com,开启代理",
     "DOMAIN,stun1.l.google.com,开启代理",
     "DOMAIN,stun2.l.google.com,开启代理",
@@ -426,8 +451,13 @@ function main(config) {
     "DOMAIN,stun.voip.blackberry.com,开启代理",
     "DOMAIN,global.stun.twilio.com,开启代理",
     "DOMAIN,stun.cloudflare.com,开启代理",
-    "GEOSITE,private,DIRECT",
-    "GEOIP,LAN,DIRECT,no-resolve",
+    "RULE-SET,GPT,GPT",
+    "RULE-SET,Google,Google",
+    "DOMAIN-SUFFIX,browserleaks.com,开启代理",
+    "DOMAIN-SUFFIX,browserleaks.org,开启代理",
+    "DOMAIN-SUFFIX,browserleaks.net,开启代理",
+    "DOMAIN-SUFFIX,ipcheck.ing,开启代理",
+    "DOMAIN-SUFFIX,every1dns.net,开启代理",
     "GEOSITE,CN,DIRECT",
     "RULE-SET,direct,DIRECT",
     "GEOIP,CN,DIRECT,no-resolve",

@@ -18,7 +18,8 @@ test('Worker uses the same domestic and foreign routing as the Verge extension',
     const response = await worker.fetch(new Request('https://example.test'), { SUB_URL: 'https://subscription.test' });
     assert.equal(response.status, 200);
     const config = yaml.load(await response.text());
-    assert.ok(config.rules.includes('DOMAIN-SUFFIX,google.com,开启代理'));
+    assert.ok(config.rules.includes('RULE-SET,Google,Google'));
+    assert.ok(config.rules.includes('RULE-SET,GPT,GPT'));
     assert.ok(config.rules.includes('PROCESS-NAME,Weixin.exe,DIRECT'));
     assert.ok(!config['proxy-groups'].some(g => ['Google服务', 'DNS检测', 'WebRTC代理'].includes(g.name)));
   } finally {

@@ -14,8 +14,8 @@ for (const file of ['clash_script_x.js', 'clash_script_x0.js']) {
     { name: '香港 test', type: 'ss', server: '127.0.0.1', port: 1235, cipher: 'aes-128-gcm', password: 'test', udp: true },
   ] })));
   const index = (rule) => { const i = config.rules.indexOf(rule); assert.ok(i >= 0, rule); return i; };
-  test(`${file}: all unified foreign services follow the selected proxy`, () => {
-    for (const domain of ['google.com', 'googleapis.com', 'google', 'browserleaks.com', 'ipcheck.ing', 'every1dns.net']) {
+  test(`${file}: detection services follow the main proxy and AI services are separate`, () => {
+    for (const domain of ['browserleaks.com', 'ipcheck.ing', 'every1dns.net']) {
       assert.ok(index(`DOMAIN-SUFFIX,${domain},开启代理`) < index('GEOSITE,CN,DIRECT'));
     }
     for (const host of ['stun.l.google.com', 'stun.voip.blackberry.com', 'global.stun.twilio.com', 'stun.cloudflare.com']) {
@@ -25,6 +25,19 @@ for (const file of ['clash_script_x.js', 'clash_script_x0.js']) {
     assert.ok(config.dns.nameserver.every(server => server.endsWith('#开启代理')));
     assert.deepEqual(config.dns['nameserver-policy']['+.every1dns.net'], ['https://8.8.4.4/dns-query#开启代理']);
     assert.ok(config.dns['fake-ip-filter'].includes('+.every1dns.net'));
+    for (const name of ['GPT', 'Google']) {
+      assert.ok(index(`RULE-SET,${name},${name}`) < index('GEOSITE,CN,DIRECT'));
+      assert.ok(index(`RULE-SET,${name},${name}`) < index('RULE-SET,Baa_Agent,Ai智能'));
+      assert.equal(config['rule-providers'][name].type, 'inline');
+    }
+    assert.ok(config['rule-providers'].GPT.payload.includes('DOMAIN-SUFFIX,chatgpt.com'));
+    assert.ok(config['rule-providers'].Google.payload.includes('DOMAIN-SUFFIX,googleapis.com'));
+    assert.ok(config.dns['nameserver-policy']['+.openai.com'].every(x => x.endsWith('#GPT')));
+    assert.ok(config.dns['nameserver-policy']['+.google.com'].every(x => x.endsWith('#Google')));
+    for (const [name, process] of [['GPT', 'Codex.exe'], ['GPT', 'ChatGPT.exe'], ['Google', 'Antigravity.exe']]) {
+      const pattern = config['rule-providers'][name].payload.find(x => x.startsWith('PROCESS-NAME-REGEX,')).slice(19).replace('(?i)', '');
+      assert.ok(new RegExp(pattern, 'i').test(process), `${name} must match ${process}`);
+    }
     for (const servers of Object.values(config.dns['nameserver-policy'])) {
       assert.ok(servers.every(server => !/#(Google服务|DNS检测|WebRTC代理)$/u.test(server)));
     }
@@ -39,6 +52,7 @@ for (const file of ['clash_script_x.js', 'clash_script_x0.js']) {
     if (file === 'clash_script_x0.js') assert.equal(config['mixed-port'], undefined);
     else assert.equal(config['mixed-port'], 7897);
     const names = config['proxy-groups'].map(g => g.name);
+    assert.deepEqual(names.slice(0, 2), ['GPT', 'Google']);
     assert.ok(['Google服务', 'DNS检测', 'WebRTC代理'].every(n => !names.includes(n)));
     const rotations = ['🇭🇰香港轮转🔁', '🇺🇸美国轮转🔁', '🇯🇵日本轮转🔁', '🇸🇬新加坡轮转🔁'];
     const first = names.indexOf(rotations[0]);

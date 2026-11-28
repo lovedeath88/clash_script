@@ -85,44 +85,59 @@ dns:
       - https://1.1.1.1/dns-query#开启代理
       - https://8.8.4.4/dns-query#开启代理
     +.google.com:
-      - https://1.1.1.1/dns-query#开启代理
-      - https://8.8.4.4/dns-query#开启代理
+      - https://1.1.1.1/dns-query#Google
+      - https://8.8.4.4/dns-query#Google
     +.google.co.jp:
-      - https://1.1.1.1/dns-query#开启代理
-      - https://8.8.4.4/dns-query#开启代理
+      - https://1.1.1.1/dns-query#Google
+      - https://8.8.4.4/dns-query#Google
     +.google.com.hk:
-      - https://1.1.1.1/dns-query#开启代理
-      - https://8.8.4.4/dns-query#开启代理
+      - https://1.1.1.1/dns-query#Google
+      - https://8.8.4.4/dns-query#Google
     +.google.co.uk:
-      - https://1.1.1.1/dns-query#开启代理
-      - https://8.8.4.4/dns-query#开启代理
+      - https://1.1.1.1/dns-query#Google
+      - https://8.8.4.4/dns-query#Google
     +.googleapis.com:
-      - https://1.1.1.1/dns-query#开启代理
-      - https://8.8.4.4/dns-query#开启代理
+      - https://1.1.1.1/dns-query#Google
+      - https://8.8.4.4/dns-query#Google
     +.gstatic.com:
-      - https://1.1.1.1/dns-query#开启代理
-      - https://8.8.4.4/dns-query#开启代理
+      - https://1.1.1.1/dns-query#Google
+      - https://8.8.4.4/dns-query#Google
     +.googleusercontent.com:
-      - https://1.1.1.1/dns-query#开启代理
-      - https://8.8.4.4/dns-query#开启代理
+      - https://1.1.1.1/dns-query#Google
+      - https://8.8.4.4/dns-query#Google
     +.ggpht.com:
-      - https://1.1.1.1/dns-query#开启代理
-      - https://8.8.4.4/dns-query#开启代理
+      - https://1.1.1.1/dns-query#Google
+      - https://8.8.4.4/dns-query#Google
     +.google:
-      - https://1.1.1.1/dns-query#开启代理
-      - https://8.8.4.4/dns-query#开启代理
+      - https://1.1.1.1/dns-query#Google
+      - https://8.8.4.4/dns-query#Google
     +.goog:
-      - https://1.1.1.1/dns-query#开启代理
-      - https://8.8.4.4/dns-query#开启代理
+      - https://1.1.1.1/dns-query#Google
+      - https://8.8.4.4/dns-query#Google
     +.withgoogle.com:
-      - https://1.1.1.1/dns-query#开启代理
-      - https://8.8.4.4/dns-query#开启代理
+      - https://1.1.1.1/dns-query#Google
+      - https://8.8.4.4/dns-query#Google
     +.gvt1.com:
-      - https://1.1.1.1/dns-query#开启代理
-      - https://8.8.4.4/dns-query#开启代理
+      - https://1.1.1.1/dns-query#Google
+      - https://8.8.4.4/dns-query#Google
     +.gvt2.com:
-      - https://1.1.1.1/dns-query#开启代理
-      - https://8.8.4.4/dns-query#开启代理
+      - https://1.1.1.1/dns-query#Google
+      - https://8.8.4.4/dns-query#Google
     +.every1dns.net:
       - https://8.8.4.4/dns-query#开启代理
+    +.chatgpt.com:
+      - https://1.1.1.1/dns-query#GPT
+      - https://8.8.4.4/dns-query#GPT
+    +.openai.com:
+      - https://1.1.1.1/dns-query#GPT
+      - https://8.8.4.4/dns-query#GPT
+    +.oaistatic.com:
+      - https://1.1.1.1/dns-query#GPT
+      - https://8.8.4.4/dns-query#GPT
+    +.oaiusercontent.com:
+      - https://1.1.1.1/dns-query#GPT
+      - https://8.8.4.4/dns-query#GPT
+    +.chatgpt.livekit.cloud:
+      - https://1.1.1.1/dns-query#GPT
+      - https://8.8.4.4/dns-query#GPT
   respect-rules: true
