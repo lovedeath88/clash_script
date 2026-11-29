@@ -246,7 +246,7 @@ function main(config) {
       "proxies": ["关闭代理", "开启代理"],
       "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/Game.png",
     },
-    // 国外_Game：按分段筛选规则排列全部匹配节点，阿根廷在前、土耳其在后，不排除倍率。
+    // 国外_Game：按分段筛选规则排列全部匹配节点，按阿根廷、土耳其、俄罗斯排列，不排除倍率。
     {
       "interval": 180,
       "timeout": 3000,
@@ -259,7 +259,7 @@ function main(config) {
       "default-selected": "关闭代理",
       "include-all-providers": true,
       "filter":
-        "(?i)阿根廷|🇦🇷|Argentina|(?:^|[^A-Za-z])(?:AR|ARG)(?:[^A-Za-z]|$)`(?i)土耳其|🇹🇷|Turkey|Türkiye|Turkiye|(?:^|[^A-Za-z])(?:TR|TUR)(?:[^A-Za-z]|$)",
+        "(?i)阿根廷|🇦🇷|Argentina|(?:^|[^A-Za-z])(?:AR|ARG)(?:[^A-Za-z]|$)`(?i)土耳其|🇹🇷|Turkey|Türkiye|Turkiye|(?:^|[^A-Za-z])(?:TR|TUR)(?:[^A-Za-z]|$)`(?i)俄罗斯|🇷🇺|Russia|Россия|(?:^|[^A-Za-z])(?:RU|RUS)(?:[^A-Za-z]|$)",
       "proxies": [
         "关闭代理",
         "开启代理",
@@ -270,6 +270,7 @@ function main(config) {
           [
             /阿根廷|🇦🇷|Argentina|(?:^|[^A-Za-z])(?:AR|ARG)(?:[^A-Za-z]|$)/i,
             /土耳其|🇹🇷|Turkey|Türkiye|Turkiye|(?:^|[^A-Za-z])(?:TR|TUR)(?:[^A-Za-z]|$)/i,
+            /俄罗斯|🇷🇺|Russia|Россия|(?:^|[^A-Za-z])(?:RU|RUS)(?:[^A-Za-z]|$)/i,
           ].flatMap((country) =>
             (config["proxies"] || [])
               .filter((proxy) => country.test(proxy.name))
@@ -384,14 +385,14 @@ function main(config) {
       "empty-fallback": "REJECT",
       "filter": "(?i)^(?=.*(?:KR|kr|🇰🇷|korea|韩国))(?!.*(?:倍|流量|x)).*$",
     },
-    // 🇭🇰香港故障🔁：每 30 秒检查，超时 5 秒；拨号失败重检阈值为 2 次，按顺序选择可用节点。
+    // 🇭🇰香港故障🔁：每 60 秒检查，超时 8 秒；拨号失败重检阈值为 5 次，按顺序选择可用节点。
     {
-      "interval": 30,
-      "timeout": 5000,
+      "interval": 60,
+      "timeout": 8000,
       "url": "https://www.google.com/generate_204",
       "expected-status": 204,
       "lazy": false,
-      "max-failed-times": 2,
+      "max-failed-times": 5,
       "hidden": false,
       "name": "🇭🇰香港故障🔁",
       "type": "fallback",
@@ -399,14 +400,14 @@ function main(config) {
       "empty-fallback": "REJECT",
       "filter": "(?i)^(?=.*(?:HK|hk|🇭🇰|hongkong|港))(?!.*(?:倍|流量|x)).*$",
     },
-    // 🇯🇵日本故障🔁：每 30 秒检查，超时 5 秒；拨号失败重检阈值为 2 次，按顺序选择可用节点。
+    // 🇯🇵日本故障🔁：每 60 秒检查，超时 8 秒；拨号失败重检阈值为 5 次，按顺序选择可用节点。
     {
-      "interval": 30,
-      "timeout": 5000,
+      "interval": 60,
+      "timeout": 8000,
       "url": "https://www.google.com/generate_204",
       "expected-status": 204,
       "lazy": false,
-      "max-failed-times": 2,
+      "max-failed-times": 5,
       "hidden": false,
       "name": "🇯🇵日本故障🔁",
       "type": "fallback",
@@ -414,14 +415,14 @@ function main(config) {
       "empty-fallback": "REJECT",
       "filter": "(?i)^(?=.*(?:JP|jp|🇯🇵|Japan|日本))(?!.*(?:倍|流量|x)).*$",
     },
-    // 🇸🇬新加坡故障🔁：每 30 秒检查，超时 5 秒；拨号失败重检阈值为 2 次，按顺序选择可用节点。
+    // 🇸🇬新加坡故障🔁：每 60 秒检查，超时 8 秒；拨号失败重检阈值为 5 次，按顺序选择可用节点。
     {
-      "interval": 30,
-      "timeout": 5000,
+      "interval": 60,
+      "timeout": 8000,
       "url": "https://www.google.com/generate_204",
       "expected-status": 204,
       "lazy": false,
-      "max-failed-times": 2,
+      "max-failed-times": 5,
       "hidden": false,
       "name": "🇸🇬新加坡故障🔁",
       "type": "fallback",
@@ -429,14 +430,14 @@ function main(config) {
       "empty-fallback": "REJECT",
       "filter": "(?i)^(?=.*(?:SG|sg|🇸🇬|singapore|新加坡))(?!.*(?:倍|流量|x)).*$",
     },
-    // 🇺🇸美国故障🔁：每 30 秒检查，超时 5 秒；拨号失败重检阈值为 2 次，按顺序选择可用节点。
+    // 🇺🇸美国故障🔁：每 60 秒检查，超时 8 秒；拨号失败重检阈值为 5 次，按顺序选择可用节点。
     {
-      "interval": 30,
-      "timeout": 5000,
+      "interval": 60,
+      "timeout": 8000,
       "url": "https://www.google.com/generate_204",
       "expected-status": 204,
       "lazy": false,
-      "max-failed-times": 2,
+      "max-failed-times": 5,
       "hidden": false,
       "name": "🇺🇸美国故障🔁",
       "type": "fallback",
