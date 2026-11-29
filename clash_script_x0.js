@@ -217,7 +217,7 @@ function main(config) {
       "hidden": false,
       "name": "番剧出差",
       "type": "select",
-      "proxies": ["关闭代理", "🇭🇰香港测速⚡"],
+      "proxies": ["关闭代理", "开启代理", "🇭🇰香港测速⚡", "🇹🇼台湾测速⚡"],
       "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/bilibili.png",
     },
     // 番剧分流
