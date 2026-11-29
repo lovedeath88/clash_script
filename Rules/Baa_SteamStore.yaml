@@ -1,0 +1,25 @@
+# 用途：Steam 商店、社区、图片/静态资源及相关商店服务。
+# 出口：国外_Game 当前的选择。
+# 顺序：登录/下载例外之后，国内 IP 直连和公共游戏规则之前。
+# 边界：同域名的 HTTPS 路径使用同一策略；steampipe 下载域名由 Baa_SteamCN 处理。
+payload:
+  # > 商店与社区 CDN
+  - DOMAIN,steambroadcast.akamaized.net
+  - DOMAIN,steamcdn-a.akamaihd.net
+  - DOMAIN,steamcommunity-a.akamaihd.net
+  - DOMAIN,steamstore-a.akamaihd.net
+  - DOMAIN,steamusercontent-a.akamaihd.net
+  - DOMAIN,steamuserimages-a.akamaihd.net
+  # > 商店、社区及关联服务
+  - DOMAIN-SUFFIX,fanatical.com
+  - DOMAIN-SUFFIX,humblebundle.com
+  - DOMAIN-SUFFIX,playartifact.com
+  - DOMAIN-SUFFIX,steam-chat.com
+  - DOMAIN-SUFFIX,steamcommunity.com
+  - DOMAIN-SUFFIX,steamgames.com
+  - DOMAIN-SUFFIX,steampowered.com
+  - DOMAIN-SUFFIX,steamstat.us
+  - DOMAIN-SUFFIX,steamstatic.com
+  - DOMAIN-SUFFIX,underlords.com
+  - DOMAIN-SUFFIX,valvesoftware.com
+  - DOMAIN-SUFFIX,steamusercontent.com

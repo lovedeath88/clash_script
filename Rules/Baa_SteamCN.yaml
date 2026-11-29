@@ -1,0 +1,30 @@
+# 用途：Steam 客户端登录、内容下载、更新和蒸汽平台。
+# 出口：国内_Game 当前的选择，默认通过“关闭代理”直连。
+# 顺序：先于商店/社区、上游 SteamCN 和国内 IP 直连；下载例外优先于商店根域名。
+# 边界：按域名分流，无法拆分同一 HTTPS 域名下的登录与商店/社区路径。
+payload:
+  # > 客户端连接与独立登录域名
+  - DOMAIN-SUFFIX,cm.steampowered.com
+  - DOMAIN,login.steampowered.com
+  - DOMAIN-SUFFIX,steamserver.net
+  # > 下载与更新：关键词覆盖其他地区的 steampipe/steamcontent 服务器
+  - DOMAIN-KEYWORD,steampipe
+  - DOMAIN-KEYWORD,steamcontent
+  - DOMAIN-SUFFIX,steampipe-kr.akamaized.net
+  - DOMAIN-SUFFIX,steampipe-partner.akamaized.net
+  - DOMAIN-SUFFIX,steampipe.akamaized.net
+  - DOMAIN-SUFFIX,steamcontent.com
+  - DOMAIN-SUFFIX,csgo.wmsj.cn
+  - DOMAIN-SUFFIX,dota2.wmsj.cn
+  - DOMAIN-SUFFIX,wmsjsteam.com
+  - DOMAIN-SUFFIX,dl.steam.clngaa.com
+  - DOMAIN-SUFFIX,dl.steam.ksyna.com
+  - DOMAIN-SUFFIX,st.dl.bscstorage.net
+  - DOMAIN-SUFFIX,st.dl.eccdnx.com
+  - DOMAIN-SUFFIX,st.dl.pinyuncloud.com
+  - DOMAIN-SUFFIX,steampipe.steamcontent.tnkjmec.com
+  - DOMAIN-SUFFIX,steampowered.com.8686c.com
+  - DOMAIN-SUFFIX,steamstatic.com.8686c.com
+  - DOMAIN-SUFFIX,steamchina.com
+  - DOMAIN-SUFFIX,qtlglb.com
+  - DOMAIN-SUFFIX,queniuqe.com
