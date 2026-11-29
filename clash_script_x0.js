@@ -8,7 +8,7 @@ function main(config) {
   config["geodata-mode"] = true;
 
   // 2. 日常 DNS。国外默认经“开启代理”，GPT/Google 解析跟随各自组；直连使用国内 DNS。
-  // 不对检测网站指定解析器或出口；完整定义 DNS，避免继承机场中未知的 fallback 上游。
+  // 节点和直连解析使用 IP 地址的直连 DoH，避免解析依赖代理而形成循环。
   config["dns"] = {
     "enable": true,
     "listen": "127.0.0.1:1053",
@@ -43,13 +43,22 @@ function main(config) {
     ],
     "default-nameserver": ["223.5.5.5", "114.114.114.114"],
     "nameserver": ["https://1.1.1.1/dns-query#开启代理", "https://8.8.4.4/dns-query#开启代理"],
-    "proxy-server-nameserver": ["https://223.5.5.5/dns-query", "https://doh.pub/dns-query"],
-    "direct-nameserver": ["https://223.5.5.5/dns-query", "https://doh.pub/dns-query"],
+    "proxy-server-nameserver": [
+      "https://223.5.5.5/dns-query#DIRECT",
+      "https://1.12.12.12/dns-query#DIRECT",
+    ],
+    "direct-nameserver": [
+      "https://223.5.5.5/dns-query#DIRECT",
+      "https://1.12.12.12/dns-query#DIRECT",
+    ],
     "direct-nameserver-follow-policy": false,
     "nameserver-policy": {
       "rule-set:GPT": ["https://1.1.1.1/dns-query#GPT", "https://8.8.4.4/dns-query#GPT"],
       "rule-set:Google": ["https://1.1.1.1/dns-query#Google", "https://8.8.4.4/dns-query#Google"],
-      "geosite:private": ["https://223.5.5.5/dns-query", "https://doh.pub/dns-query"],
+      "geosite:private": [
+        "https://223.5.5.5/dns-query#DIRECT",
+        "https://1.12.12.12/dns-query#DIRECT",
+      ],
     },
     "respect-rules": true,
   };
