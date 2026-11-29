@@ -315,7 +315,7 @@ function main(config) {
       "type": "select",
       "include-all": true,
       "empty-fallback": "REJECT",
-      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/Select.png",
+      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/AllNodes.svg",
     },
     // 🇭🇰香港测速⚡
     {
