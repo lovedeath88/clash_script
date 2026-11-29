@@ -198,8 +198,7 @@ payload:
   - DOMAIN-SUFFIX,sina.com.cn
   - DOMAIN-SUFFIX,sinaimg.cn
 
-  # > 哔哩哔哩（国内业务，包含其海外 CDN 访问）
-  - DOMAIN-SUFFIX,bilibili.com
+  # > 哔哩哔哩其余国内 CDN（主站及番剧服务由 Baa_Streaming 处理）
   - DOMAIN-SUFFIX,bilivideo.com
   - DOMAIN-SUFFIX,hdslb.com
 

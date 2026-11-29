@@ -60,17 +60,20 @@ GPT、Google、Ai智能均提供香港、日本、新加坡、美国的测速、
 | [Baa_Google.yaml](Rules/Baa_Google.yaml)               | Google、Gemini、Antigravity 域名及专用进程 | `Google`                           |
 | [Baa_SteamCN.yaml](Rules/Baa_SteamCN.yaml)             | Steam 客户端登录、下载、更新及蒸汽平台     | `国内_Game`                        |
 | [Baa_SteamStore.yaml](Rules/Baa_SteamStore.yaml)       | Steam 商店、社区及相关 CDN                 | `国外_Game`                        |
+| [Baa_Streaming.yaml](Rules/Baa_Streaming.yaml)         | 爱奇艺、哔哩哔哩域名及指定 IP 网段         | `番剧出差`                         |
 | [Baa_CN.yaml](Rules/Baa_CN.yaml)                       | 自定义国内服务                             | `关闭代理`                         |
 | [Baa_USA.yaml](Rules/Baa_USA.yaml)                     | 通用国外服务，文件名不代表固定美国出口     | `开启代理`                         |
 | [Baa_Agent.yaml](Rules/Baa_Agent.yaml)                 | 其他 AI、创作及开发服务                    | `Ai智能`                           |
 | [Baa_STUN.yaml](Rules/Baa_STUN.yaml)                   | TCP/UDP 3478–3479、5349；UDP 19302–19309   | `开启代理`，不支持 UDP 时 `REJECT` |
-| [Baa_Final.yaml](Rules/Baa_Final.yaml)                 | 番剧补充规则                               | `番剧分流`                         |
+| [Baa_Final.yaml](Rules/Baa_Final.yaml)                 | 动画疯及番剧补充规则                       | `番剧分流`                         |
 
-匹配顺序：私有目标 → 常用 STUN/TURN 端口 → 系统、通信服务 → GPT、Google → Steam 登录／下载 → Steam 商店／社区 → 上游 SteamCN 补充 → 国内目的 IP → GitHub Raw → 广告、隐私、国内及其他服务分类 → 番剧、游戏 → 公共代理分类 → `MATCH,黑白名单`。
+匹配顺序：私有目标 → 常用 STUN/TURN 端口 → 系统、通信服务 → GPT、Google → Steam 登录／下载 → Steam 商店／社区 → 上游 SteamCN 补充 → 爱奇艺／哔哩哔哩 → 动画疯及番剧补充 → 国内目的 IP → GitHub Raw → 广告、隐私、国内及其他服务分类 → 游戏 → 公共代理分类 → `MATCH,黑白名单`。
 
-外部规则来源包括 anti-AD、Loyalsoldier、blackmatrix7 和 ACL4SSR；每项订阅的完整 URL、格式与缓存路径均在 `config["rule-providers"]` 中展开。STUN/TURN 规则仅匹配列出的端口，不是协议识别，也不覆盖所有 WebRTC 流量。
+外部规则来源包括 anti-AD、Loyalsoldier 和 blackmatrix7；每项订阅的完整 URL、格式与缓存路径均在 `config["rule-providers"]` 中展开。STUN/TURN 规则仅匹配列出的端口，不是协议识别，也不覆盖所有 WebRTC 流量。
 
 Steam 的登录／下载例外先匹配，商店／社区随后匹配，两者均优先于国内 IP 直连。`steampipe`、`steamcontent` 下载流量归国内\_Game；`steamusercontent.com` 社区内容归国外\_Game。规则按域名处理，同一 HTTPS 域名下的不同登录、商店或社区路径无法分别选择出口。
+
+爱奇艺、哔哩哔哩由 `Baa_Streaming` 独立维护并使用“番剧出差”，动画疯和其他番剧补充使用“番剧分流”。两类规则均先于国内 IP 直连和国内业务分类，避免被提前匹配；具体出口由对应分组的当前选择决定。
 
 ## DNS 与 TUN
 

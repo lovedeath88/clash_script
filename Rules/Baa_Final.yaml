@@ -1,7 +1,13 @@
-# 用途：番剧补充域名。
+# 用途：动画疯与番剧补充域名。
 # 出口：“番剧分流”组当前的选择。
 # 维护：仅写匹配条件；策略及优先级在扩展脚本中定义。
 payload:
+  # > 动画疯
+  - DOMAIN,bahamut.akamaized.net
+  - DOMAIN,gamer-cds.cdn.hinet.net
+  - DOMAIN,gamer2-cds.cdn.hinet.net
+  - DOMAIN-SUFFIX,bahamut.com.tw
+  - DOMAIN-SUFFIX,gamer.com.tw
   # > 番剧网站
   - DOMAIN-SUFFIX,acg.rip
   - DOMAIN-SUFFIX,girigirilove.com

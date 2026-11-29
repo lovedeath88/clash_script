@@ -694,16 +694,16 @@ function main(config) {
         "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Epic/Epic.yaml",
       "path": "./ruleset/blackmatrix7/Epic.yaml",
     },
-    // ACL4SSR 哔哩哔哩港澳台规则；classical 类型纯文本（.list），使用“番剧出差”。
-    "BilibiliHMT": {
+    // 爱奇艺、哔哩哔哩服务域名与指定 IP；使用“番剧出差”，优先于国内 IP 直连。
+    "Baa_Streaming": {
       "type": "http",
       "behavior": "classical",
-      "format": "text",
+      "format": "yaml",
       "interval": 86400,
       "user-agent": "Clash/1.17.0",
       "url":
-        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list",
-      "path": "./ruleset/ACL4SSR/BilibiliHMT.yaml",
+        "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_Streaming.yaml",
+      "path": "./Rules/Baa_Streaming.yaml",
     },
     // 自定义国内服务域名；使用“关闭代理”，默认 DIRECT。
     "Baa_CN": {
@@ -746,7 +746,7 @@ function main(config) {
         "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_System.yaml",
       "path": "./Rules/Baa_System.yaml",
     },
-    // 番剧补充域名；使用“番剧分流”。
+    // 动画疯与番剧补充域名；使用“番剧分流”，优先于国内 IP 直连。
     "Baa_Final": {
       "type": "http",
       "behavior": "classical",
@@ -776,6 +776,9 @@ function main(config) {
     "RULE-SET,Baa_SteamCN,国内_Game",
     "RULE-SET,Baa_SteamStore,国外_Game",
     "RULE-SET,SteamCN,国内_Game",
+    // 番剧服务优先：爱奇艺/哔哩哔哩 → 番剧出差，动画疯等 → 番剧分流。
+    "RULE-SET,Baa_Streaming,番剧出差",
+    "RULE-SET,Baa_Final,番剧分流",
     // 国内目的 IP 直连，自定义国内业务由后面的 Baa_CN 补充。
     "GEOIP,CN,DIRECT",
     "DOMAIN-SUFFIX,raw.githubusercontent.com,开启代理",
@@ -785,14 +788,12 @@ function main(config) {
     "RULE-SET,Baa_CN,关闭代理",
     "RULE-SET,Baa_USA,开启代理",
     "RULE-SET,Baa_Agent,Ai智能",
-    "RULE-SET,BilibiliHMT,番剧出差",
     "RULE-SET,Epic,国内_Game",
     "RULE-SET,Game,国外_Game",
     // 公共代理规则补充分流，最后使用“黑白名单”的选择。
     "RULE-SET,Proxy,开启代理",
     "RULE-SET,GFW,开启代理",
     "RULE-SET,telegramcidr,开启代理",
-    "RULE-SET,Baa_Final,番剧分流",
     "RULE-SET,tld-not-cn,开启代理",
     "MATCH,黑白名单",
   ];
