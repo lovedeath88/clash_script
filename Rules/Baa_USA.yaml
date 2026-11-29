@@ -9,6 +9,11 @@ payload:
   - DOMAIN-SUFFIX,dns.quad9.net
   - DOMAIN-SUFFIX,doh.dns.sb
 
+  # > 设计素材（Icons8 / igoutu）
+  - DOMAIN-SUFFIX,icons8.com
+  - DOMAIN,lun-static.s3.us-west-000.backblazeb2.com
+  - DOMAIN,lun-eu-static.s3.eu-central-003.backblazeb2.com
+
   # > 番剧种子
   - DOMAIN-SUFFIX,bangumi.moe
   - DOMAIN-SUFFIX,comicat.org

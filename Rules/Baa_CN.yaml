@@ -45,6 +45,7 @@ payload:
   # > 设计网站
   - DOMAIN-SUFFIX,digitaling.com
   - DOMAIN-SUFFIX,ggac.com
+  - DOMAIN-SUFFIX,igoutu.cn
   - DOMAIN-SUFFIX,puxiang.com
   - DOMAIN-SUFFIX,uisdc.com
   - DOMAIN-SUFFIX,zhisheji.com
