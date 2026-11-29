@@ -6,6 +6,9 @@ payload:
   - DOMAIN-SUFFIX,161725.xyz
   - DOMAIN-SUFFIX,cn
 
+  # > AI 创作
+  - DOMAIN-SUFFIX,runninghub.ai
+
   # > 影视音乐
   - DOMAIN-KEYWORD,gying
   - DOMAIN-SUFFIX,eacg1.com
