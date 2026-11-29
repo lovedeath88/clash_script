@@ -246,7 +246,7 @@ function main(config) {
       "proxies": ["关闭代理", "开启代理"],
       "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/Game.png",
     },
-    // 国外_Game：保留固定策略入口，并按国家名称规则纳入阿根廷、土耳其的全部节点，不排除倍率。
+    // 国外_Game：按分段筛选规则排列全部匹配节点，阿根廷在前、土耳其在后，不排除倍率。
     {
       "interval": 180,
       "timeout": 3000,
@@ -256,10 +256,27 @@ function main(config) {
       "hidden": false,
       "name": "国外_Game",
       "type": "select",
-      "include-all": true,
+      "default-selected": "关闭代理",
+      "include-all-providers": true,
       "filter":
-        "(?i)阿根廷|🇦🇷|Argentina|土耳其|🇹🇷|Turkey|Türkiye|Turkiye|(?:^|[^A-Za-z])(?:AR|ARG|TR|TUR)(?:[^A-Za-z]|$)",
-      "proxies": ["关闭代理", "开启代理", "🇭🇰香港测速⚡", "🇸🇬新加坡测速⚡"],
+        "(?i)阿根廷|🇦🇷|Argentina|(?:^|[^A-Za-z])(?:AR|ARG)(?:[^A-Za-z]|$)`(?i)土耳其|🇹🇷|Turkey|Türkiye|Turkiye|(?:^|[^A-Za-z])(?:TR|TUR)(?:[^A-Za-z]|$)",
+      "proxies": [
+        "关闭代理",
+        "开启代理",
+        "🇭🇰香港测速⚡",
+        "🇸🇬新加坡测速⚡",
+        // 平铺节点按国家规则分段收集；远程节点集合由上面的 filter 按相同顺序筛选。
+        ...new Set(
+          [
+            /阿根廷|🇦🇷|Argentina|(?:^|[^A-Za-z])(?:AR|ARG)(?:[^A-Za-z]|$)/i,
+            /土耳其|🇹🇷|Turkey|Türkiye|Turkiye|(?:^|[^A-Za-z])(?:TR|TUR)(?:[^A-Za-z]|$)/i,
+          ].flatMap((country) =>
+            (config["proxies"] || [])
+              .filter((proxy) => country.test(proxy.name))
+              .map((proxy) => proxy.name),
+          ),
+        ),
+      ],
       "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/Steam.png",
     },
     // 国外网站
