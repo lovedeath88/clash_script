@@ -450,3 +450,34 @@ payload:
   - DOMAIN-SUFFIX,thebrowser.company
   - DOMAIN-WILDCARD,copilot*.githubusercontent.com
   - IP-CIDR,17.253.4.125/32
+
+# > 上游 AI 服务补充
+  - DOMAIN,accounts.spacex.ai
+  - DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com
+  - DOMAIN,auth.grokipedia.com
+  - DOMAIN,auth.grokusercontent.com
+  - DOMAIN,connect.facebook.net
+  - DOMAIN,izattime.qcomgeo2.com
+  - DOMAIN,meta-ohttp-config-prod.fastly-edge.com
+  - DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
+  - DOMAIN,pics.new
+  - DOMAIN,production.museai.com
+  - DOMAIN,ut1-wwv.nist.gov
+  - DOMAIN,utcnist.colorado.edu
+  - DOMAIN,utcnist2.colorado.edu
+  - DOMAIN,utcnist3.colorado.edu
+  - DOMAIN,xtratime.qcomgeo2.com
+  - DOMAIN-SUFFIX,api-siri-prod.apple.com
+  - DOMAIN-SUFFIX,atmeta.com
+  - DOMAIN-SUFFIX,cursorvm.com
+  - DOMAIN-SUFFIX,facebook.com
+  - DOMAIN-SUFFIX,fbcdn.net
+  - DOMAIN-SUFFIX,llamameta.net
+  - DOMAIN-SUFFIX,meta.com
+  - DOMAIN-SUFFIX,muse.ai
+  - DOMAIN-SUFFIX,s2csntp.miz.nao.ac.jp
+  - DOMAIN-WILDCARD,ntp*.aliyun.com
+  - DOMAIN-WILDCARD,ntp*.tencent.com
+  - DOMAIN-WILDCARD,time*.apple.com
+  - DOMAIN-WILDCARD,time*.facebook.com
+  - DOMAIN-WILDCARD,time*.nist.gov
