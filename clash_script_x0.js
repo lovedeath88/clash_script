@@ -279,22 +279,6 @@ function main(config) {
       ],
       "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/Steam.png",
     },
-    // 国外网站
-    {
-      "interval": 180,
-      "timeout": 3000,
-      "url": "https://www.google.com/generate_204",
-      "lazy": true,
-      "max-failed-times": 3,
-      "hidden": false,
-      "include-all": true,
-      "filter":
-        "(?i)^(?!.*(?:HK|hk|🇭🇰|hongkong|港|JP|jp|🇯🇵|Japan|日本|KR|kr|🇰🇷|korea|韩国|TW|tw|🇹🇼|Taiwan|台湾|US|us|🇺🇸|America|美国|SG|sg|🇸🇬|singapore|新加坡|🏷|t\\.me)).*",
-      "name": "国外网站",
-      "type": "select",
-      "proxies": ["开启代理", "关闭代理"],
-      "icon": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/icon/GitHub.png",
-    },
     // 黑白名单
     {
       "interval": 180,
@@ -541,7 +525,11 @@ function main(config) {
       "behavior": "classical",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_GPT.yaml",
       "path": "./Rules/Baa_GPT.yaml",
     },
@@ -551,7 +539,11 @@ function main(config) {
       "behavior": "classical",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url":
         "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_Google.yaml",
       "path": "./Rules/Baa_Google.yaml",
@@ -562,7 +554,11 @@ function main(config) {
       "behavior": "classical",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url":
         "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_Communication.yaml",
       "path": "./Rules/Baa_Communication.yaml",
@@ -573,7 +569,11 @@ function main(config) {
       "behavior": "classical",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_STUN.yaml",
       "path": "./Rules/Baa_STUN.yaml",
     },
@@ -583,7 +583,11 @@ function main(config) {
       "behavior": "domain",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url":
         "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-clash.yaml",
       "path": "./ruleset/anti-AD/anti-ad-clash.yaml",
@@ -594,7 +598,11 @@ function main(config) {
       "behavior": "domain",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url": "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/gfw.txt",
       "path": "./ruleset/loyalsoldier/GFW.yaml",
     },
@@ -604,7 +612,11 @@ function main(config) {
       "behavior": "domain",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url": "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/proxy.txt",
       "path": "./ruleset/loyalsoldier/Proxy.yaml",
     },
@@ -614,7 +626,11 @@ function main(config) {
       "behavior": "domain",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url": "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/tld-not-cn.txt",
       "path": "./ruleset/loyalsoldier/tld-not-cn.yaml",
     },
@@ -624,7 +640,11 @@ function main(config) {
       "behavior": "ipcidr",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url": "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/telegramcidr.txt",
       "path": "./ruleset/loyalsoldier/telegramcidr.yaml",
     },
@@ -634,7 +654,11 @@ function main(config) {
       "behavior": "classical",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url":
         "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Privacy/Privacy_Classical.yaml",
       "path": "./ruleset/blackmatrix7/Privacy.yaml",
@@ -645,7 +669,11 @@ function main(config) {
       "behavior": "classical",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url":
         "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Game/Game.yaml",
       "path": "./ruleset/blackmatrix7/Game.yaml",
@@ -656,7 +684,11 @@ function main(config) {
       "behavior": "classical",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url":
         "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_SteamCN.yaml",
       "path": "./Rules/Baa_SteamCN.yaml",
@@ -667,7 +699,11 @@ function main(config) {
       "behavior": "classical",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url":
         "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_SteamStore.yaml",
       "path": "./Rules/Baa_SteamStore.yaml",
@@ -678,7 +714,11 @@ function main(config) {
       "behavior": "classical",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url":
         "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/SteamCN/SteamCN.yaml",
       "path": "./ruleset/blackmatrix7/SteamCN.yaml",
@@ -689,7 +729,11 @@ function main(config) {
       "behavior": "classical",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url":
         "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Epic/Epic.yaml",
       "path": "./ruleset/blackmatrix7/Epic.yaml",
@@ -700,7 +744,11 @@ function main(config) {
       "behavior": "classical",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url":
         "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_Streaming.yaml",
       "path": "./Rules/Baa_Streaming.yaml",
@@ -711,7 +759,11 @@ function main(config) {
       "behavior": "classical",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_CN.yaml",
       "path": "./Rules/Baa_CN.yaml",
     },
@@ -721,7 +773,11 @@ function main(config) {
       "behavior": "classical",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_Agent.yaml",
       "path": "./Rules/Baa_Agent.yaml",
     },
@@ -731,7 +787,11 @@ function main(config) {
       "behavior": "classical",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_USA.yaml",
       "path": "./Rules/Baa_USA.yaml",
     },
@@ -741,7 +801,11 @@ function main(config) {
       "behavior": "classical",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url":
         "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_System.yaml",
       "path": "./Rules/Baa_System.yaml",
@@ -752,7 +816,11 @@ function main(config) {
       "behavior": "classical",
       "format": "yaml",
       "interval": 86400,
-      "user-agent": "Clash/1.17.0",
+      "proxy": "开启代理",
+      "header": {
+        "User-Agent": ["Clash/1.17.0"],
+        "Cache-Control": ["no-cache"],
+      },
       "url": "https://raw.githubusercontent.com/lovedeath88/clash_script/main/Rules/Baa_Final.yaml",
       "path": "./Rules/Baa_Final.yaml",
     },
