@@ -349,6 +349,11 @@ payload:
   - DOMAIN-SUFFIX,wordtune.com
   - DOMAIN-SUFFIX,writer.com
 
+  # > 设计素材（Icons8 / igoutu）
+  - DOMAIN-SUFFIX,icons8.com
+  - DOMAIN,lun-static.s3.us-west-000.backblazeb2.com
+  - DOMAIN,lun-eu-static.s3.eu-central-003.backblazeb2.com
+
   # > 设计社区/作品集
   - DOMAIN-SUFFIX,artstation.com
   - DOMAIN-SUFFIX,behance.net
