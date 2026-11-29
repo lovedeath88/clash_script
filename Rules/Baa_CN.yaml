@@ -9,6 +9,18 @@ payload:
   # > AI 创作
   - DOMAIN-SUFFIX,runninghub.ai
 
+  # > RunningHub / rhTV 素材、作品与静态资源
+  - DOMAIN,rh-canvas-files.xiaoyaoyou.com
+  - DOMAIN,rh-canvas-static.xiaoyaoyou.com
+  - DOMAIN,rh-hk-canvas-files-1252422369.cos.accelerate.myqcloud.com
+  - DOMAIN,rh-hk-canvas-files.xiaoyaoyou.com
+  - DOMAIN,rh-hk-images-1252422369.cos.ap-hongkong.myqcloud.com
+  - DOMAIN,rh-hk-images.xiaoyaoyou.com
+  - DOMAIN,rh-images-1252422369.cos.ap-beijing.myqcloud.com
+  - DOMAIN,rh-images.xiaoyaoyou.com
+  - DOMAIN,rh-qc-files.xiaoyaoyou.com
+  - DOMAIN,ys-static-1252422369.cos.ap-beijing.myqcloud.com
+
   # > 影视音乐
   - DOMAIN-KEYWORD,gying
   - DOMAIN-SUFFIX,eacg1.com
