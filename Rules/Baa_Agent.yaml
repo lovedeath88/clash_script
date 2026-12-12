@@ -450,3 +450,21 @@ payload:
   - DOMAIN-SUFFIX,thebrowser.company
   - DOMAIN-WILDCARD,copilot*.githubusercontent.com
   - IP-CIDR,17.253.4.125/32
+
+# > 上游 AI 服务补充
+  - DOMAIN,accounts.spacex.ai
+  - DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com
+  - DOMAIN,meta-ohttp-config-prod.fastly-edge.com
+  - DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
+  - DOMAIN,pics.new
+  - DOMAIN,production.museai.com
+  - DOMAIN-SUFFIX,api-siri-prod.apple.com
+  - DOMAIN-SUFFIX,cursorvm.com
+  - DOMAIN-SUFFIX,flowmusic.app
+  - DOMAIN-SUFFIX,grokipedia.com
+  - DOMAIN-SUFFIX,grokusercontent.com
+  - DOMAIN-SUFFIX,llamameta.net
+  - DOMAIN-SUFFIX,muse.ai
+  - DOMAIN-SUFFIX,opencode.ai
+  - DOMAIN-SUFFIX,stitched.dev
+  - DOMAIN-SUFFIX,udify.app

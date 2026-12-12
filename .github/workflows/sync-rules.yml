@@ -42,6 +42,9 @@ jobs:
           SPECIAL = ('openai', 'chatgpt', 'oaistatsig', 'google', 'gemini', 'antigravity', 'gstatic', 'ggpht', 'withgoogle', 'colab')
           INFRA = ('adobe', 'cloudflare', 'stripe', 'arkoselabs', 'livekit.cloud', 'segment', 'statsig', 'featureassets.org', 'prodregistryv2.org', 'honeycomb', 'sendgrid', 'any.do', 'asana.', 'buffer.', 'bufferapp.', 'zapier.', 'slidesgo.', 'tealhq.', 'wondershare.', 'wp.com', 'bingapis.', 'edgeservices.bing')
 
+          # 共享社交域名归通用代理；meta.com 的 AI 子域名继续由 AI 组维护。
+          GENERAL = ('facebook.com', 'facebook.net', 'fbcdn.net', 'atmeta.com')
+
           def rules(path):
               result = []
               for line in path.read_text(encoding='utf-8').splitlines():
@@ -60,6 +63,8 @@ jobs:
                       continue
                   target = parts[1]
                   if parts[0] == 'DOMAIN-SUFFIX' and (value == target or value.endswith('.' + target)):
+                      return True
+                  if parts[0] == 'DOMAIN-KEYWORD' and target in value:
                       return True
                   if kind == 'DOMAIN' and parts[0] == 'DOMAIN-WILDCARD' and fnmatch.fnmatchcase(value, target):
                       return True
@@ -83,7 +88,15 @@ jobs:
                   continue
               if covered(rule, local) or covered(rule, specialized) or any(word in value for word in SPECIAL):
                   continue
-              target = 'Baa_USA' if any(word in value for word in INFRA) else 'Baa_Agent'
+              if rule == 'DOMAIN-SUFFIX,meta.com':
+                  # 不使用父域后缀，避免先于 Baa_Agent 抢走 ai.meta.com / imagine.meta.com。
+                  for host in ('meta.com', 'www.meta.com'):
+                      candidate = 'DOMAIN,' + host
+                      if not covered(candidate, local):
+                          additions['Baa_USA'].add(candidate)
+                  continue
+              general = any(value == domain or value.endswith('.' + domain) for domain in GENERAL)
+              target = 'Baa_USA' if general or any(word in value for word in INFRA) else 'Baa_Agent'
               additions[target].add(rule)
           for name, title in TARGETS.items():
               path = Path('Rules') / (name + '.yaml')

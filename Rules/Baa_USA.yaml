@@ -165,3 +165,11 @@ payload:
   - DOMAIN-KEYWORD,adobe
   - DOMAIN-SUFFIX,adobe.com
   - DOMAIN-SUFFIX,adobe.io
+
+# > 上游国外服务补充
+  - DOMAIN,connect.facebook.net
+  - DOMAIN,meta.com
+  - DOMAIN,www.meta.com
+  - DOMAIN-SUFFIX,atmeta.com
+  - DOMAIN-SUFFIX,facebook.com
+  - DOMAIN-SUFFIX,fbcdn.net
