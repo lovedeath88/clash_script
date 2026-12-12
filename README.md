@@ -73,6 +73,8 @@ GPT、Google、Ai智能均提供香港、日本、新加坡、美国的测速、
 
 外部规则来源包括 anti-AD、Loyalsoldier 和 blackmatrix7；每项订阅的完整 URL、格式与缓存路径均在 `config["rule-providers"]` 中展开。STUN/TURN 规则仅匹配列出的端口，不是协议识别，也不覆盖所有 WebRTC 流量。
 
+Windows 商店应用更新（含 Codex）的查询、授权、Delivery Optimization 和下载域名维护在现有 `Baa_USA.yaml` 中，跟随“开启代理”，无需新增分组或修改脚本。微软共享端点也会被其他商店应用和部分 Windows 更新使用。沿用现有匹配顺序：前面的 GPT 专用进程规则和国内 IP 直连仍优先，未命中这些规则的商店请求才由本规则集接管，并优先于后面的微软／AI 分类。规则发布到远程后，在客户端刷新 `Baa_USA` 规则集即可。若 Windows 下载服务的流量未被接管，还需检查客户端 TUN 及系统服务网络状态；下载停在 0% 本身不能证明是分流故障。
+
 Steam 的登录／下载例外先匹配，商店／社区随后匹配，两者均优先于国内 IP 直连。`steampipe`、`steamcontent` 下载流量归国内\_Game；`steamusercontent.com` 社区内容归国外\_Game。规则按域名处理，同一 HTTPS 域名下的不同登录、商店或社区路径无法分别选择出口。
 
 爱奇艺、哔哩哔哩由 `Baa_Streaming` 独立维护并使用“番剧出差”，动画疯和其他番剧补充使用“番剧分流”。两类规则均先于国内 IP 直连和国内业务分类，避免被提前匹配；具体出口由对应分组的当前选择决定。

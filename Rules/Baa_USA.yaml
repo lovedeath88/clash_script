@@ -2,6 +2,24 @@
 # 出口：“开启代理”组当前的选择。
 # 维护：仅写匹配条件；策略及优先级在扩展脚本中定义。
 payload:
+  # > Windows 商店应用更新（含 Codex；共享端点也用于部分 Windows 更新）
+  # Microsoft 文档：https://learn.microsoft.com/en-us/windows/deployment/do/delivery-optimization-endpoints
+  # 跟随“开启代理”；沿用现有优先级，不覆盖前面的国内 IP 和专用进程规则。
+  # 不按 svchost.exe 整体分流。
+  - DOMAIN-SUFFIX,displaycatalog.mp.microsoft.com
+  - DOMAIN-SUFFIX,displaycatalog.md.mp.microsoft.com
+  - DOMAIN-SUFFIX,purchase.mp.microsoft.com
+  - DOMAIN-SUFFIX,purchase.md.mp.microsoft.com
+  - DOMAIN-SUFFIX,licensing.mp.microsoft.com
+  - DOMAIN-SUFFIX,licensing.md.mp.microsoft.com
+  - DOMAIN,licensingwindows.mp.microsoft.com
+  - DOMAIN,storeedgefd.dsx.mp.microsoft.com
+  - DOMAIN-SUFFIX,delivery.mp.microsoft.com
+  - DOMAIN-SUFFIX,do.dsp.mp.microsoft.com
+  - DOMAIN-SUFFIX,update.microsoft.com
+  - DOMAIN-SUFFIX,windowsupdate.com
+  - DOMAIN-SUFFIX,windowsupdate.microsoft.com
+
   # > DNS服务
   - DOMAIN-SUFFIX,cloudflare-dns.com
   - DOMAIN-SUFFIX,dns.google
