@@ -1,7 +1,11 @@
-# 用途：本机、局域网和时间同步。
+# 用途：本机、局域网、时间同步和微软更新下载。
 # 出口：DIRECT；不包含全局 STUN 拦截。
 # 维护：仅写匹配条件；策略及优先级在扩展脚本中定义。
 payload:
+  # > 微软商店 / Codex / Windows 更新文件下载（直连）
+  - DOMAIN-SUFFIX,delivery.mp.microsoft.com
+  - DOMAIN-SUFFIX,download.windowsupdate.com
+
   # > 时间同步（直连）
   - DOMAIN,ntp-b.nist.gov
   - DOMAIN,ntp-c.colorado.edu
