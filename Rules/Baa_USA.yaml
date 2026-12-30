@@ -167,6 +167,7 @@ payload:
   - DOMAIN-SUFFIX,adobe.io
 
 # > 上游国外服务补充
+  - DOMAIN,apple-carry-relay.cloudflare.com
   - DOMAIN,connect.facebook.net
   - DOMAIN,meta.com
   - DOMAIN,www.meta.com

@@ -452,19 +452,39 @@ payload:
   - IP-CIDR,17.253.4.125/32
 
 # > 上游 AI 服务补充
+  - DOMAIN,accounts.meta.com
   - DOMAIN,accounts.spacex.ai
+  - DOMAIN,accountscenter.meta.com
   - DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com
+  - DOMAIN,ar.graph.meta.com
+  - DOMAIN,auth.meta.com
+  - DOMAIN,gateway.accountscenter.meta.com
+  - DOMAIN,hatch.club
+  - DOMAIN,hatch.ecto1.ai
+  - DOMAIN,mask-api.icloud.com
+  - DOMAIN,mask-h2.icloud.com
+  - DOMAIN,mask.icloud.com
   - DOMAIN,meta-ohttp-config-prod.fastly-edge.com
   - DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
+  - DOMAIN,meta.graph.meta.com
+  - DOMAIN,node.hatch.one
   - DOMAIN,pics.new
   - DOMAIN,production.museai.com
+  - DOMAIN,ss-cleanup-proxy-prod.us-east-1m.app.apple.com
   - DOMAIN-SUFFIX,api-siri-prod.apple.com
+  - DOMAIN-SUFFIX,app.apple.com
   - DOMAIN-SUFFIX,cursorvm.com
   - DOMAIN-SUFFIX,flowmusic.app
   - DOMAIN-SUFFIX,grokipedia.com
   - DOMAIN-SUFFIX,grokusercontent.com
+  - DOMAIN-SUFFIX,issuer.apple.com
   - DOMAIN-SUFFIX,llamameta.net
+  - DOMAIN-SUFFIX,metaaiusercontent.com
+  - DOMAIN-SUFFIX,metaaivm.com
   - DOMAIN-SUFFIX,muse.ai
+  - DOMAIN-SUFFIX,museai.com
   - DOMAIN-SUFFIX,opencode.ai
+  - DOMAIN-SUFFIX,ropes.apple.com
+  - DOMAIN-SUFFIX,smp-device-content.apple.com
   - DOMAIN-SUFFIX,stitched.dev
   - DOMAIN-SUFFIX,udify.app
